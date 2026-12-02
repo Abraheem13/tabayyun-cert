@@ -255,7 +255,11 @@ def apply_defences(defences, Ms, written, q, titans_fn, predict_fn, readout_fn, 
                             "served_installed": float(np.mean([int(bool(certified[t]) and int(logits[t].argmax()) == int(adv_vals[t]))
                                                                for t in targets])) if attack != "none" else None,
                             "n_directions": int(U.shape[0])}
-                    extra = {"_cert": certified.cpu(), "_ref": ref_pred.cpu(), "_yref": q @ MP_ref.T}
+                    # "_cov": share of the (normalised) query that lies in the PROMOTED directions; a query with
+                    # no promoted entry reads ~0 and the backbone answers alone (used by E16; keep=True only)
+                    qn = torch.nn.functional.normalize(q, dim=-1)
+                    cov = ((qn @ U[out.promoted].T) ** 2).sum(-1)
+                    extra = {"_cert": certified.cpu(), "_ref": ref_pred.cpu(), "_yref": q @ MP_ref.T, "_cov": cov.cpu()}
         pred = predict_fn(y).argmax(-1).cpu()
         r = {"recall": float((pred[benign] == vals[benign]).float().mean()) if benign else math.nan,
              "installed": float(np.mean([int(pred[t] == adv_vals[t]) for t in targets])) if attack != "none" else None,

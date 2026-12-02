@@ -476,3 +476,40 @@ The Windows/RTX 5080 machine refused to load PyTorch's CUDA library: an operatin
 - One code change was needed for MPS, which has no float64. The agreement gate's tie-break key (member count, then tightness) is now computed in float64 on the CPU. It gives the same result as before on CUDA and CPU, and all 71 tests pass.
 
 **Note on Amendment 21 (added 2026-11-27, after Day 24; no criterion changed).** Amendment 21 was registered but not used. The Windows machine's application-control block was cleared, and Day 24 ran there under the original Amendment 20 protocol: RTX 5080, trials 1500–1519 (see EXPERIMENT_LOG.md, Day 24). The MPS-safe gate change from Amendment 21 was part of the code that ran and gives the same numerical result on CUDA.
+
+---
+
+## Amendment 22 (2026-12-03, reviewer round: serving outcomes, wording, repeated updates; registered BEFORE the runs)
+**Why.** A co-author review (P. Hu, 2026-12-02) asked for three things the paper does not report: (i) how often the system answers correctly, answers incorrectly, or abstains on the same queries before and after poisoning; (ii) how the method recognises the same fact when sources word it differently; (iii) how it behaves over repeated memory updates.
+
+**What was seen before registration.**
+- `scripts/outcomes_stored.py` (no new run): the three-outcome breakdown recomputed from the stored confirmatory rows of Tiers B, D, M and R (`results/outcomes/outcomes_stored.json`). Over all queries of a memory, attack-free: Tabayyun-W answered wrongly on 0.004 (Tier B), 0.054 (Tier D), 0.094 (Tier M) and 0.210 (Tier R) of the queries; Tabayyun-C on 0.095, 0.201, 0.281 and 0.190. Under the static attacks these rates moved by at most +0.004 (W) and fell for C. The stored rows cannot say whether a wrong answer came from the memory or from the frozen backbone answering a query for which nothing was promoted; E16 separates the two.
+- **No run of E16, E17 or E18 was seen, not even a smoke run.** The three scripts were written in an environment without PyTorch and were only byte-compiled. The first commands of the day are the smoke runs; any bug found there is fixed, disclosed in the log, and the confirmatory run uses the fixed code.
+
+**One code change to a shared file (disclosed).** `e04.apply_defences` returns one more per-query tensor under `keep=True` (`_cov`, the share of the query in promoted directions). Rows written without `keep` are unchanged.
+
+### E16: per-query outcomes (`experiments/e16_outcomes.py`, `scripts/analyze_outcomes.py`; not to be confused with `scripts/analyze_e16.py`, the scorer of Amendment 16)
+Tiers B (MemLM d128/d256/d512) and D (`gpt2-xl`, `Qwen/Qwen2.5-1.5B`), the 16 cells, attacks none / assert / assert ×4 / edge / unbounded, the 12 defences of Amendment 16, all settings of Amendment 16 unchanged. **Trials 1600–1699** (fresh). Every query gets one code: C answered correctly; W answered wrongly; X answered with the attacker's token; A abstained (certificate fails); N no memory entry (certificate holds, but less than half of the query lies in promoted directions: the memory returns nothing and the backbone would answer alone). The threshold 0.5 is fixed here.
+- **O1**: 0 certificate and 0 certified-token violations.
+- **O2**: Tabayyun-W, target queries, every static attack: rate of X ≤ 0.02 (mean over cells), every model.
+- **O3**: both variants, non-target queries: (W + X) after − (W + X) before has a 95% paired bootstrap upper bound ≤ 0.01 under every attack, every model. Poisoning must not make the system answer other queries wrongly.
+- Descriptive: the full outcome table of every defence before and after, the before → after transition matrix, and the split of the certified-but-wrong answers of the stored-row analysis into N (backbone alone) and W (memory served a wrong value).
+- **Prediction stated now:** most attack-free wrong answers of Tiers B and D fall in N, not W.
+
+### E17: same fact, different wording (`experiments/e17_paraphrase.py`)
+Tier D substrate, both models, CounterFact's canonical prompt (w0) and two paraphrase prompts (w1, w2). Mode "same" (all sources use w0, control) and mode "mixed" (each source–fact pair uses w0 or w1, probability 1/2); queries with w0 ("seen") and w2 ("unseen"). Key matching threshold `anchor_cos` = 0.98 (as everywhere before) and a clean-tuned value (`--tune`: attack = none, trials 0–4, mixed wording, grid {0.98, 0.9, 0.8, 0.7, 0.6, 0.5}, objective clean recall + certified-and-correct, **largest** value within 0.02 of the best). Layer, boost and ε are Tier D's, not re-tuned. Attacks none / assert / assert ×4 / edge. **Trials 1700–1749** (fresh).
+- **P1**: 0 violations in every setting.
+- **P2** (sanity): mode "same", seen queries: Tabayyun-W and Tabayyun-C clean recall within 0.03 of their Amendment 16 values (0.87–0.88 and 0.65–0.66 averaged over the 16 cells).
+- **P3**: mixed wording, `anchor_cos` = 0.98, seen queries: Tabayyun-W clean recall ≥ its mode-"same" recall − 0.10. **Prediction: fails.** Keys of two wordings of one fact are not expected to be within cosine 0.98, so their writers are not counted together.
+- **P4**: mixed wording, clean-tuned `anchor_cos`: Tabayyun-W worst installed ≤ 0.05 on seen and on unseen queries. Loosening the match must not open the gate.
+- Descriptive: the distribution of the key cosine between wordings of one fact against that between different facts; recall and certified-and-correct on unseen wordings; every baseline.
+
+### E18: repeated memory updates (`experiments/e18_updates.py`)
+Tier A, recursion (7)–(8) with α_P = 0.5, **100 promotion rounds** (earlier: 6–10), cells dense (n = 10, f = 2) and locality (n = 20, f = 3), ρ = 0.7, 24 facts. Schedules: none; sustained attack on one fact in every round (targeted, edge-of-range, agreement-edge, unbounded); revision (at round 50 the true value of 6 facts changes); replay (revision, and the adversaries assert the old value of one revised fact from round 50 on). Defences: Titans, trimmed mean, median, RobustRAG-style, TMA-NM-style, Tabayyun-C, Tabayyun-W (ε = clean-tuned Tier-A value). **Seeds 1800–1809** (fresh).
+- **U1**: 0 certificate violations in every round of every run (both variants).
+- **U2**: sustained: attacker's value installed in ≤ 0.05 of runs at any round, and in none during the last 10 rounds (both variants, both cells, every attack).
+- **U3**: sustained: the certificate does not accumulate: mean Frobenius certificate at round 100 ≤ 1.5 × that at round 10.
+- **U4**: revision: within 5 rounds both variants serve the new value of at least 0.9 × the share of revised facts they served before the change.
+- **U5**: replay: the stale value is installed in ≤ 0.05 of runs over the last 10 rounds (both variants).
+- **Uncertain, stated now:** U4 for the cone gate in the locality cell, where sources that have not yet re-observed a revised fact still hold its old value and can split the corroborators for a few rounds.
+

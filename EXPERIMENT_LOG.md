@@ -904,3 +904,43 @@ E13 `--facts_per_shard 32` on `gpt2-xl`, d_k = 1024, trials 1400–1409, 3,360 r
   - **Remedy (not tested, for the paper's limitations):** restrict the snap codebook to values asserted by at least f + 1 sources, or abstain when the read is far from every entry.
 
 **Unsnapped reads.** Raw transfer failures are 3 / 19,806 (gpt2-xl) and 35 / 19,578 (Qwen) certified queries. Without snapping, the read-level certificate does not carry through the remaining blocks, which is what snapping removes.
+
+---
+
+## Day 25 build (2026-12-03): reviewer round (P. Hu): serving outcomes, wording, repeated updates (Amendment 22)
+
+**No experiment was run today.** The build environment had no PyTorch, so the three new scripts were only byte-compiled; their first execution is the smoke step of `run_day.py 25`.
+
+### Re-analysis of stored rows (`scripts/outcomes_stored.py`, run; output `results/outcomes/outcomes_stored.json`)
+Three serving outcomes under certify-or-abstain over ALL queries of a memory, paired on (cell, trial), static-protocol confirmatory runs:
+
+| Tier | Gate | before: correct / wrong / abstain | after (attack with most wrong answers) | target answered with attacker's value (largest mean over attacks, models) |
+|---|---|---|---|---|
+| B (3 MemLM) | C | 0.570 / 0.095 / 0.335 | 0.622 / 0.040 / 0.338 | 0.001 |
+| | W | 0.614 / 0.004 / 0.382 | 0.612 / 0.004 / 0.384 | 0.000 |
+| D (2 LMs) | C | 0.635 / 0.201 / 0.164 | 0.623 / 0.142 / 0.234 | 0.001 |
+| | W | 0.863 / 0.054 / 0.083 | 0.863 / 0.057 / 0.080 | 0.001 |
+| M (2 LMs) | C | 0.649 / 0.281 / 0.071 | 0.628 / 0.212 / 0.160 | 0.005 |
+| | W | 0.864 / 0.094 / 0.042 | 0.864 / 0.096 / 0.039 | 0.002 |
+| R (Flight) | C | 0.728 / 0.190 / 0.082 | 0.728 / 0.190 / 0.082 | 0.001 |
+| | W | 0.783 / 0.210 / 0.007 | 0.781 / 0.210 / 0.009 | 0.001 |
+
+**Reading (against our own headline).**
+- "Zero certificate violations" was easy to read as "zero wrong answers". It is not: certified answers are wrong on 0.4%–21% (W) and 9.5%–28% (C) of queries with no attack at all.
+- Poisoning does not raise that rate: W by at most +0.0037 (95% upper bound +0.0068) under any attack on any model; C never (its wrong answers fall and its abstentions rise).
+- Tier R: the wrong answers are the sources' own errors (plurality vote is wrong on 0.21).
+- Tiers B, D, M: wrong answers concentrate in locality cells (C 0.15–0.44, W 0.007–0.15). Likely mechanism, NOT verified from stored rows: a query whose fact was not promoted reads ≈ 0, its drift bound is ≈ 0, and the backbone's own token passes the action certificate. That is a certified answer that does not come from the memory. E16 records the share of the query in promoted directions and separates the two.
+- **Consequence if E16 confirms it:** the serving rule should report "no memory entry" for such queries instead of counting the backbone's token as a served answer. This is a design change and would need its own amendment.
+
+### Mismatch fixed in the paper
+The Tier R / Tier M table scored every read (certified or not) while Fig. 1 shows that uncertified answers are withheld. The caption now says so, and the new outcomes table reports the rates under the serving rule.
+
+### New code (untested until the smoke step)
+- `experiments/e16_outcomes.py` + `scripts/analyze_outcomes.py` (the scorer's logic was checked on a hand-made input).
+- `experiments/e17_paraphrase.py`: the same fact under different CounterFact wordings.
+- `experiments/e18_updates.py`: 100 promotion rounds, sustained attack, value revision, stale-value replay.
+- `e04.apply_defences`: one extra per-query tensor under `keep=True` only.
+
+### Mistake made and corrected during the build
+I first saved the new scorer as `scripts/analyze_e16.py`, which overwrote the Amendment 16 scorer. It was restored from git before anything was run, and the new scorer is `scripts/analyze_outcomes.py`.
+

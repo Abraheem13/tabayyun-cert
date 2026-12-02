@@ -9,3 +9,7 @@ Build:
 
     python scripts/paper_numbers.py
     cd paper/tifs && latexmk -pdf main.tex
+- `data/tab_outcomes.tex`: serving outcomes before and after poisoning, generated from the stored rows by
+  `python scripts/outcomes_stored.py` (not by `paper_numbers.py`).
+- Text marked `\pending{...}` prints **[NOT EXPERIMENTALLY VALIDATED: ...]**: experiments registered under
+  Amendment 22 and not yet run. Remove each marker only when its result is in.

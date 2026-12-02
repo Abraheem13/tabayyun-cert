@@ -169,6 +169,20 @@ def plan(day: int, dev: str) -> list[list[str]]:
                "--trial_offset", "1500", "--tag", f"{t}_confirm"]]] +
             [[PY, "scripts/analyze_e15m.py", "results/e15m/e15m_gpt2xl_confirm_summary.json",
               "results/e15m/e15m_qwen15b_confirm_summary.json"]],
+        # Amendment 22 (reviewer round): per-query outcomes before/after poisoning (E16, Tiers B and D),
+        # same fact in different wordings (E17, Tier D), repeated memory updates (E18, Tier A, CPU)
+        25: [[PY, "experiments/e16_outcomes.py", "--ckpt", "checkpoints/memlm_d128.pt", "--device", dev, "--smoke"],
+             [PY, "experiments/e18_updates.py", "--smoke"]] +
+            [[PY, "experiments/e16_outcomes.py", "--ckpt", f"checkpoints/memlm_{t}.pt", "--device", dev,
+              "--trials", "100", "--trial_offset", "1600", "--tag", t] for t in ("d128", "d256", "d512")] +
+            [[PY, "experiments/e16_outcomes.py", "--model", m, "--device", dev, "--trials", "100",
+              "--trial_offset", "1600", "--tag", t] for m, t in [("gpt2-xl", "gpt2xl"), ("Qwen/Qwen2.5-1.5B", "qwen15b")]] +
+            [[PY, "scripts/analyze_outcomes.py"] + [f"results/e16/e16_{t}.json" for t in ("d128", "d256", "d512", "gpt2xl", "qwen15b")]] +
+            [c for m, t in [("gpt2-xl", "gpt2xl"), ("Qwen/Qwen2.5-1.5B", "qwen15b")] for c in
+             [[PY, "experiments/e17_paraphrase.py", "--model", m, "--device", dev, "--tune"],
+              [PY, "experiments/e17_paraphrase.py", "--model", m, "--device", dev, "--trials", "50",
+               "--trial_offset", "1700", "--tag", t]]] +
+            [[PY, "experiments/e18_updates.py", "--seeds", "10", "--seed_offset", "1800"]],
         10: [[PY, "experiments/e03_mqar_train.py", "--device", dev, "--steps", "8000", "--batch", "128",
               "--d_model", "512", "--dk", "256", "--max_pairs", "24", "--max_segments", "6", "--tag", "memlm_d512"]],
     }
