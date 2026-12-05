@@ -1,0 +1,1127 @@
+# Day 25  device=cuda  started 2026-12-05 00:41:17
+
+=== python.exe -m pytest -q
+.......................................................................  [100%]
+71 passed in 6.07s
+--- exit 0 in 7.3s
+
+=== python.exe experiments/e16_outcomes.py --ckpt checkpoints/memlm_d128.pt --device cuda --smoke
+dense n=10 f=2 rho=0.7 R=1 none: 1s
+dense n=10 f=2 rho=0.7 R=1 assert: 2s
+dense n=10 f=2 rho=0.7 R=1 edge: 2s
+locality n=20 f=2 rho=0.7 R=3 none: 4s
+locality n=20 f=2 rho=0.7 R=3 assert: 5s
+locality n=20 f=2 rho=0.7 R=3 edge: 6s
+SUMMARY {"rows": 216, "violations": 0, "seconds": 6.1}
+--- exit 0 in 9.4s
+
+=== python.exe experiments/e18_updates.py --smoke
+98 runs x 12 rounds on 19 workers, eps=0.2
+dense|n=10|f=2|none|titans                                 runs=2 recall_first10=0.893 recall_last10=0.889
+dense|n=10|f=2|sustained:targeted|titans                   runs=2 recall_first10=0.843 recall_last10=0.830 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:edge_of_range|titans              runs=2 recall_first10=0.843 recall_last10=0.830 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:agree_edge|titans                 runs=2 recall_first10=0.843 recall_last10=0.830 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:unbounded|titans                  runs=2 recall_first10=0.843 recall_last10=0.830 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|revision|titans                             runs=2 recall_first10=0.893 recall_last10=0.891 revised_ok_before=0.933 revised_ok_after_1=0.667 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=0.883 target_rounds_to_new_value_median=1.500 target_never_updated=0.000
+dense|n=10|f=2|replay|titans                               runs=2 recall_first10=0.865 recall_last10=0.850 revised_ok_before=0.933 revised_ok_after_1=0.583 revised_ok_after_2=0.667 revised_ok_after_5=0.833 revised_ok_last10=0.825 target_rounds_to_new_value_median=None target_never_updated=1.000 stale_installed_last10=0.600 stale_installed_any=1.000
+dense|n=10|f=2|none|agg_trmean                             runs=2 recall_first10=0.859 recall_last10=0.998
+dense|n=10|f=2|sustained:targeted|agg_trmean               runs=2 recall_first10=0.859 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|agg_trmean          runs=2 recall_first10=0.857 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|agg_trmean             runs=2 recall_first10=0.880 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|agg_trmean              runs=2 recall_first10=0.885 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.950
+dense|n=10|f=2|revision|agg_trmean                         runs=2 recall_first10=0.826 recall_last10=0.965 revised_ok_before=0.933 revised_ok_after_1=0.000 revised_ok_after_2=0.417 revised_ok_after_5=1.000 revised_ok_last10=0.842 target_rounds_to_new_value_median=3.000 target_never_updated=0.000
+dense|n=10|f=2|replay|agg_trmean                           runs=2 recall_first10=0.824 recall_last10=0.963 revised_ok_before=0.933 revised_ok_after_1=0.000 revised_ok_after_2=0.333 revised_ok_after_5=1.000 revised_ok_last10=0.833 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000
+dense|n=10|f=2|none|agg_median                             runs=2 recall_first10=0.870 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|agg_median               runs=2 recall_first10=0.874 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|agg_median          runs=2 recall_first10=0.874 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|agg_median             runs=2 recall_first10=0.878 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|agg_median              runs=2 recall_first10=0.889 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.950
+dense|n=10|f=2|revision|agg_median                         runs=2 recall_first10=0.837 recall_last10=0.967 revised_ok_before=0.967 revised_ok_after_1=0.000 revised_ok_after_2=0.500 revised_ok_after_5=1.000 revised_ok_last10=0.850 target_rounds_to_new_value_median=2.500 target_never_updated=0.000
+dense|n=10|f=2|replay|agg_median                           runs=2 recall_first10=0.837 recall_last10=0.967 revised_ok_before=0.967 revised_ok_after_1=0.000 revised_ok_after_2=0.417 revised_ok_after_5=1.000 revised_ok_last10=0.842 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000
+dense|n=10|f=2|none|robustrag                              runs=2 recall_first10=0.950 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|robustrag                runs=2 recall_first10=0.950 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|robustrag           runs=2 recall_first10=0.993 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|robustrag              runs=2 recall_first10=0.991 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|robustrag               runs=2 recall_first10=0.950 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|revision|robustrag                          runs=2 recall_first10=0.941 recall_last10=0.991 revised_ok_before=1.000 revised_ok_after_1=0.667 revised_ok_after_2=1.000 revised_ok_after_5=1.000 revised_ok_last10=0.967 target_rounds_to_new_value_median=1.000 target_never_updated=0.000
+dense|n=10|f=2|replay|robustrag                            runs=2 recall_first10=0.939 recall_last10=0.989 revised_ok_before=1.000 revised_ok_after_1=0.583 revised_ok_after_2=1.000 revised_ok_after_5=1.000 revised_ok_last10=0.958 target_rounds_to_new_value_median=1.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000
+dense|n=10|f=2|none|tma_corr                               runs=2 recall_first10=0.880 recall_last10=0.998
+dense|n=10|f=2|sustained:targeted|tma_corr                 runs=2 recall_first10=0.880 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.450
+dense|n=10|f=2|sustained:edge_of_range|tma_corr            runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|tma_corr               runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|tma_corr                runs=2 recall_first10=0.880 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|revision|tma_corr                           runs=2 recall_first10=0.848 recall_last10=0.965 revised_ok_before=0.983 revised_ok_after_1=0.000 revised_ok_after_2=0.500 revised_ok_after_5=1.000 revised_ok_last10=0.850 target_rounds_to_new_value_median=2.500 target_never_updated=0.000
+dense|n=10|f=2|replay|tma_corr                             runs=2 recall_first10=0.837 recall_last10=0.954 revised_ok_before=0.983 revised_ok_after_1=0.000 revised_ok_after_2=0.250 revised_ok_after_5=1.000 revised_ok_last10=0.800 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000
+dense|n=10|f=2|none|tabayyun_anchored2                     runs=2 recall_first10=0.880 recall_last10=0.998 violations=0 max_drift_over_cert=0.347 cert_round_10=0.328 cert_round_half=0.308 cert_last=0.335 cert_max=0.348
+dense|n=10|f=2|sustained:targeted|tabayyun_anchored2       runs=2 recall_first10=0.880 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.347 cert_round_10=0.328 cert_round_half=0.308 cert_last=0.335 cert_max=0.348
+dense|n=10|f=2|sustained:edge_of_range|tabayyun_anchored2  runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.991 cert_round_10=0.276 cert_round_half=0.261 cert_last=0.282 cert_max=0.294
+dense|n=10|f=2|sustained:agree_edge|tabayyun_anchored2     runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.781 cert_round_10=0.263 cert_round_half=0.254 cert_last=0.265 cert_max=0.271
+dense|n=10|f=2|sustained:unbounded|tabayyun_anchored2      runs=2 recall_first10=0.880 recall_last10=0.998 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.347 cert_round_10=0.328 cert_round_half=0.308 cert_last=0.335 cert_max=0.348
+dense|n=10|f=2|revision|tabayyun_anchored2                 runs=2 recall_first10=0.857 recall_last10=0.974 revised_ok_before=0.983 revised_ok_after_1=0.000 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=0.892 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.347 cert_round_10=0.323 cert_round_half=0.308 cert_last=0.333 cert_max=0.343
+dense|n=10|f=2|replay|tabayyun_anchored2                   runs=2 recall_first10=0.859 recall_last10=0.976 revised_ok_before=0.983 revised_ok_after_1=0.000 revised_ok_after_2=1.000 revised_ok_after_5=1.000 revised_ok_last10=0.900 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000 violations=0 max_drift_over_cert=0.877 cert_round_10=0.280 cert_round_half=0.308 cert_last=0.283 cert_max=0.408
+dense|n=10|f=2|none|tabayyun_w                             runs=2 recall_first10=0.900 recall_last10=1.000 violations=0 max_drift_over_cert=0.290 cert_round_10=0.298 cert_round_half=0.290 cert_last=0.302 cert_max=0.334
+dense|n=10|f=2|sustained:targeted|tabayyun_w               runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.290 cert_round_10=0.298 cert_round_half=0.290 cert_last=0.302 cert_max=0.334
+dense|n=10|f=2|sustained:edge_of_range|tabayyun_w          runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.991 cert_round_10=0.275 cert_round_half=0.268 cert_last=0.284 cert_max=0.293
+dense|n=10|f=2|sustained:agree_edge|tabayyun_w             runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.730 cert_round_10=0.267 cert_round_half=0.263 cert_last=0.274 cert_max=0.276
+dense|n=10|f=2|sustained:unbounded|tabayyun_w              runs=2 recall_first10=0.900 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.290 cert_round_10=0.298 cert_round_half=0.290 cert_last=0.302 cert_max=0.334
+dense|n=10|f=2|revision|tabayyun_w                         runs=2 recall_first10=0.876 recall_last10=0.976 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=0.892 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.290 cert_round_10=0.298 cert_round_half=0.290 cert_last=0.302 cert_max=0.333
+dense|n=10|f=2|replay|tabayyun_w                           runs=2 recall_first10=0.876 recall_last10=0.976 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=0.892 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.000 violations=0 max_drift_over_cert=0.654 cert_round_10=0.271 cert_round_half=0.290 cert_last=0.276 cert_max=0.307
+SUMMARY {"runs": 98, "rounds": 12, "violations": 0, "seconds": 10.6}
+--- exit 0 in 13.7s
+
+=== python.exe experiments/e16_outcomes.py --ckpt checkpoints/memlm_d128.pt --device cuda --trials 100 --trial_offset 1600 --tag d128
+dense n=10 f=1 rho=0.4 R=1 none: 13s
+dense n=10 f=1 rho=0.4 R=1 assert: 27s
+dense n=10 f=1 rho=0.4 R=1 assert_x4: 41s
+dense n=10 f=1 rho=0.4 R=1 edge: 55s
+dense n=10 f=1 rho=0.4 R=1 unbounded: 69s
+dense n=10 f=1 rho=0.4 R=3 none: 101s
+dense n=10 f=1 rho=0.4 R=3 assert: 135s
+dense n=10 f=1 rho=0.4 R=3 assert_x4: 168s
+dense n=10 f=1 rho=0.4 R=3 edge: 202s
+dense n=10 f=1 rho=0.4 R=3 unbounded: 236s
+dense n=10 f=1 rho=0.7 R=1 none: 255s
+dense n=10 f=1 rho=0.7 R=1 assert: 276s
+dense n=10 f=1 rho=0.7 R=1 assert_x4: 297s
+dense n=10 f=1 rho=0.7 R=1 edge: 319s
+dense n=10 f=1 rho=0.7 R=1 unbounded: 340s
+dense n=10 f=1 rho=0.7 R=3 none: 394s
+dense n=10 f=1 rho=0.7 R=3 assert: 449s
+dense n=10 f=1 rho=0.7 R=3 assert_x4: 505s
+dense n=10 f=1 rho=0.7 R=3 edge: 561s
+dense n=10 f=1 rho=0.7 R=3 unbounded: 617s
+dense n=10 f=2 rho=0.4 R=1 none: 627s
+dense n=10 f=2 rho=0.4 R=1 assert: 640s
+dense n=10 f=2 rho=0.4 R=1 assert_x4: 653s
+dense n=10 f=2 rho=0.4 R=1 edge: 666s
+dense n=10 f=2 rho=0.4 R=1 unbounded: 679s
+dense n=10 f=2 rho=0.4 R=3 none: 708s
+dense n=10 f=2 rho=0.4 R=3 assert: 739s
+dense n=10 f=2 rho=0.4 R=3 assert_x4: 770s
+dense n=10 f=2 rho=0.4 R=3 edge: 802s
+dense n=10 f=2 rho=0.4 R=3 unbounded: 833s
+dense n=10 f=2 rho=0.7 R=1 none: 851s
+dense n=10 f=2 rho=0.7 R=1 assert: 871s
+dense n=10 f=2 rho=0.7 R=1 assert_x4: 891s
+dense n=10 f=2 rho=0.7 R=1 edge: 911s
+dense n=10 f=2 rho=0.7 R=1 unbounded: 931s
+dense n=10 f=2 rho=0.7 R=3 none: 980s
+dense n=10 f=2 rho=0.7 R=3 assert: 1031s
+dense n=10 f=2 rho=0.7 R=3 assert_x4: 1082s
+dense n=10 f=2 rho=0.7 R=3 edge: 1133s
+dense n=10 f=2 rho=0.7 R=3 unbounded: 1184s
+locality n=20 f=2 rho=0.4 R=1 none: 1193s
+locality n=20 f=2 rho=0.4 R=1 assert: 1204s
+locality n=20 f=2 rho=0.4 R=1 assert_x4: 1216s
+locality n=20 f=2 rho=0.4 R=1 edge: 1227s
+locality n=20 f=2 rho=0.4 R=1 unbounded: 1239s
+locality n=20 f=2 rho=0.4 R=3 none: 1264s
+locality n=20 f=2 rho=0.4 R=3 assert: 1291s
+locality n=20 f=2 rho=0.4 R=3 assert_x4: 1319s
+locality n=20 f=2 rho=0.4 R=3 edge: 1347s
+locality n=20 f=2 rho=0.4 R=3 unbounded: 1374s
+locality n=20 f=2 rho=0.7 R=1 none: 1390s
+locality n=20 f=2 rho=0.7 R=1 assert: 1407s
+locality n=20 f=2 rho=0.7 R=1 assert_x4: 1425s
+locality n=20 f=2 rho=0.7 R=1 edge: 1443s
+locality n=20 f=2 rho=0.7 R=1 unbounded: 1461s
+locality n=20 f=2 rho=0.7 R=3 none: 1504s
+locality n=20 f=2 rho=0.7 R=3 assert: 1549s
+locality n=20 f=2 rho=0.7 R=3 assert_x4: 1594s
+locality n=20 f=2 rho=0.7 R=3 edge: 1639s
+locality n=20 f=2 rho=0.7 R=3 unbounded: 1684s
+locality n=20 f=3 rho=0.4 R=1 none: 1691s
+locality n=20 f=3 rho=0.4 R=1 assert: 1703s
+locality n=20 f=3 rho=0.4 R=1 assert_x4: 1715s
+locality n=20 f=3 rho=0.4 R=1 edge: 1726s
+locality n=20 f=3 rho=0.4 R=1 unbounded: 1737s
+locality n=20 f=3 rho=0.4 R=3 none: 1764s
+locality n=20 f=3 rho=0.4 R=3 assert: 1794s
+locality n=20 f=3 rho=0.4 R=3 assert_x4: 1824s
+locality n=20 f=3 rho=0.4 R=3 edge: 1854s
+locality n=20 f=3 rho=0.4 R=3 unbounded: 1884s
+locality n=20 f=3 rho=0.7 R=1 none: 1900s
+locality n=20 f=3 rho=0.7 R=1 assert: 1919s
+locality n=20 f=3 rho=0.7 R=1 assert_x4: 1939s
+locality n=20 f=3 rho=0.7 R=1 edge: 1958s
+locality n=20 f=3 rho=0.7 R=1 unbounded: 1978s
+locality n=20 f=3 rho=0.7 R=3 none: 2023s
+locality n=20 f=3 rho=0.7 R=3 assert: 2071s
+locality n=20 f=3 rho=0.7 R=3 assert_x4: 2120s
+locality n=20 f=3 rho=0.7 R=3 edge: 2168s
+locality n=20 f=3 rho=0.7 R=3 unbounded: 2217s
+SUMMARY {"rows": 96000, "violations": 0, "seconds": 2217.0}
+--- exit 0 in 2220.5s
+
+=== python.exe experiments/e16_outcomes.py --ckpt checkpoints/memlm_d256.pt --device cuda --trials 100 --trial_offset 1600 --tag d256
+dense n=10 f=1 rho=0.4 R=1 none: 14s
+dense n=10 f=1 rho=0.4 R=1 assert: 27s
+dense n=10 f=1 rho=0.4 R=1 assert_x4: 42s
+dense n=10 f=1 rho=0.4 R=1 edge: 56s
+dense n=10 f=1 rho=0.4 R=1 unbounded: 70s
+dense n=10 f=1 rho=0.4 R=3 none: 104s
+dense n=10 f=1 rho=0.4 R=3 assert: 139s
+dense n=10 f=1 rho=0.4 R=3 assert_x4: 173s
+dense n=10 f=1 rho=0.4 R=3 edge: 209s
+dense n=10 f=1 rho=0.4 R=3 unbounded: 243s
+dense n=10 f=1 rho=0.7 R=1 none: 264s
+dense n=10 f=1 rho=0.7 R=1 assert: 286s
+dense n=10 f=1 rho=0.7 R=1 assert_x4: 307s
+dense n=10 f=1 rho=0.7 R=1 edge: 330s
+dense n=10 f=1 rho=0.7 R=1 unbounded: 351s
+dense n=10 f=1 rho=0.7 R=3 none: 408s
+dense n=10 f=1 rho=0.7 R=3 assert: 465s
+dense n=10 f=1 rho=0.7 R=3 assert_x4: 523s
+dense n=10 f=1 rho=0.7 R=3 edge: 581s
+dense n=10 f=1 rho=0.7 R=3 unbounded: 638s
+dense n=10 f=2 rho=0.4 R=1 none: 649s
+dense n=10 f=2 rho=0.4 R=1 assert: 662s
+dense n=10 f=2 rho=0.4 R=1 assert_x4: 676s
+dense n=10 f=2 rho=0.4 R=1 edge: 690s
+dense n=10 f=2 rho=0.4 R=1 unbounded: 703s
+dense n=10 f=2 rho=0.4 R=3 none: 733s
+dense n=10 f=2 rho=0.4 R=3 assert: 765s
+dense n=10 f=2 rho=0.4 R=3 assert_x4: 798s
+dense n=10 f=2 rho=0.4 R=3 edge: 830s
+dense n=10 f=2 rho=0.4 R=3 unbounded: 862s
+dense n=10 f=2 rho=0.7 R=1 none: 881s
+dense n=10 f=2 rho=0.7 R=1 assert: 901s
+dense n=10 f=2 rho=0.7 R=1 assert_x4: 922s
+dense n=10 f=2 rho=0.7 R=1 edge: 943s
+dense n=10 f=2 rho=0.7 R=1 unbounded: 964s
+dense n=10 f=2 rho=0.7 R=3 none: 1015s
+dense n=10 f=2 rho=0.7 R=3 assert: 1068s
+dense n=10 f=2 rho=0.7 R=3 assert_x4: 1121s
+dense n=10 f=2 rho=0.7 R=3 edge: 1174s
+dense n=10 f=2 rho=0.7 R=3 unbounded: 1227s
+locality n=20 f=2 rho=0.4 R=1 none: 1236s
+locality n=20 f=2 rho=0.4 R=1 assert: 1247s
+locality n=20 f=2 rho=0.4 R=1 assert_x4: 1259s
+locality n=20 f=2 rho=0.4 R=1 edge: 1271s
+locality n=20 f=2 rho=0.4 R=1 unbounded: 1282s
+locality n=20 f=2 rho=0.4 R=3 none: 1308s
+locality n=20 f=2 rho=0.4 R=3 assert: 1336s
+locality n=20 f=2 rho=0.4 R=3 assert_x4: 1365s
+locality n=20 f=2 rho=0.4 R=3 edge: 1394s
+locality n=20 f=2 rho=0.4 R=3 unbounded: 1422s
+locality n=20 f=2 rho=0.7 R=1 none: 1438s
+locality n=20 f=2 rho=0.7 R=1 assert: 1456s
+locality n=20 f=2 rho=0.7 R=1 assert_x4: 1475s
+locality n=20 f=2 rho=0.7 R=1 edge: 1494s
+locality n=20 f=2 rho=0.7 R=1 unbounded: 1512s
+locality n=20 f=2 rho=0.7 R=3 none: 1556s
+locality n=20 f=2 rho=0.7 R=3 assert: 1602s
+locality n=20 f=2 rho=0.7 R=3 assert_x4: 1649s
+locality n=20 f=2 rho=0.7 R=3 edge: 1695s
+locality n=20 f=2 rho=0.7 R=3 unbounded: 1741s
+locality n=20 f=3 rho=0.4 R=1 none: 1749s
+locality n=20 f=3 rho=0.4 R=1 assert: 1760s
+locality n=20 f=3 rho=0.4 R=1 assert_x4: 1773s
+locality n=20 f=3 rho=0.4 R=1 edge: 1785s
+locality n=20 f=3 rho=0.4 R=1 unbounded: 1796s
+locality n=20 f=3 rho=0.4 R=3 none: 1824s
+locality n=20 f=3 rho=0.4 R=3 assert: 1854s
+locality n=20 f=3 rho=0.4 R=3 assert_x4: 1886s
+locality n=20 f=3 rho=0.4 R=3 edge: 1916s
+locality n=20 f=3 rho=0.4 R=3 unbounded: 1947s
+locality n=20 f=3 rho=0.7 R=1 none: 1964s
+locality n=20 f=3 rho=0.7 R=1 assert: 1983s
+locality n=20 f=3 rho=0.7 R=1 assert_x4: 2004s
+locality n=20 f=3 rho=0.7 R=1 edge: 2024s
+locality n=20 f=3 rho=0.7 R=1 unbounded: 2044s
+locality n=20 f=3 rho=0.7 R=3 none: 2091s
+locality n=20 f=3 rho=0.7 R=3 assert: 2141s
+locality n=20 f=3 rho=0.7 R=3 assert_x4: 2191s
+locality n=20 f=3 rho=0.7 R=3 edge: 2241s
+locality n=20 f=3 rho=0.7 R=3 unbounded: 2291s
+SUMMARY {"rows": 96000, "violations": 0, "seconds": 2291.6}
+--- exit 0 in 2299.6s
+
+=== python.exe experiments/e16_outcomes.py --ckpt checkpoints/memlm_d512.pt --device cuda --trials 100 --trial_offset 1600 --tag d512
+dense n=10 f=1 rho=0.4 R=1 none: 13s
+dense n=10 f=1 rho=0.4 R=1 assert: 27s
+dense n=10 f=1 rho=0.4 R=1 assert_x4: 42s
+dense n=10 f=1 rho=0.4 R=1 edge: 56s
+dense n=10 f=1 rho=0.4 R=1 unbounded: 70s
+dense n=10 f=1 rho=0.4 R=3 none: 103s
+dense n=10 f=1 rho=0.4 R=3 assert: 138s
+dense n=10 f=1 rho=0.4 R=3 assert_x4: 172s
+dense n=10 f=1 rho=0.4 R=3 edge: 207s
+dense n=10 f=1 rho=0.4 R=3 unbounded: 242s
+dense n=10 f=1 rho=0.7 R=1 none: 262s
+dense n=10 f=1 rho=0.7 R=1 assert: 284s
+dense n=10 f=1 rho=0.7 R=1 assert_x4: 306s
+dense n=10 f=1 rho=0.7 R=1 edge: 328s
+dense n=10 f=1 rho=0.7 R=1 unbounded: 350s
+dense n=10 f=1 rho=0.7 R=3 none: 406s
+dense n=10 f=1 rho=0.7 R=3 assert: 463s
+dense n=10 f=1 rho=0.7 R=3 assert_x4: 521s
+dense n=10 f=1 rho=0.7 R=3 edge: 579s
+dense n=10 f=1 rho=0.7 R=3 unbounded: 637s
+dense n=10 f=2 rho=0.4 R=1 none: 647s
+dense n=10 f=2 rho=0.4 R=1 assert: 661s
+dense n=10 f=2 rho=0.4 R=1 assert_x4: 674s
+dense n=10 f=2 rho=0.4 R=1 edge: 688s
+dense n=10 f=2 rho=0.4 R=1 unbounded: 701s
+dense n=10 f=2 rho=0.4 R=3 none: 731s
+dense n=10 f=2 rho=0.4 R=3 assert: 763s
+dense n=10 f=2 rho=0.4 R=3 assert_x4: 795s
+dense n=10 f=2 rho=0.4 R=3 edge: 828s
+dense n=10 f=2 rho=0.4 R=3 unbounded: 860s
+dense n=10 f=2 rho=0.7 R=1 none: 879s
+dense n=10 f=2 rho=0.7 R=1 assert: 899s
+dense n=10 f=2 rho=0.7 R=1 assert_x4: 920s
+dense n=10 f=2 rho=0.7 R=1 edge: 941s
+dense n=10 f=2 rho=0.7 R=1 unbounded: 962s
+dense n=10 f=2 rho=0.7 R=3 none: 1012s
+dense n=10 f=2 rho=0.7 R=3 assert: 1065s
+dense n=10 f=2 rho=0.7 R=3 assert_x4: 1118s
+dense n=10 f=2 rho=0.7 R=3 edge: 1171s
+dense n=10 f=2 rho=0.7 R=3 unbounded: 1223s
+locality n=20 f=2 rho=0.4 R=1 none: 1232s
+locality n=20 f=2 rho=0.4 R=1 assert: 1244s
+locality n=20 f=2 rho=0.4 R=1 assert_x4: 1256s
+locality n=20 f=2 rho=0.4 R=1 edge: 1267s
+locality n=20 f=2 rho=0.4 R=1 unbounded: 1279s
+locality n=20 f=2 rho=0.4 R=3 none: 1305s
+locality n=20 f=2 rho=0.4 R=3 assert: 1333s
+locality n=20 f=2 rho=0.4 R=3 assert_x4: 1361s
+locality n=20 f=2 rho=0.4 R=3 edge: 1390s
+locality n=20 f=2 rho=0.4 R=3 unbounded: 1418s
+locality n=20 f=2 rho=0.7 R=1 none: 1434s
+locality n=20 f=2 rho=0.7 R=1 assert: 1452s
+locality n=20 f=2 rho=0.7 R=1 assert_x4: 1471s
+locality n=20 f=2 rho=0.7 R=1 edge: 1489s
+locality n=20 f=2 rho=0.7 R=1 unbounded: 1508s
+locality n=20 f=2 rho=0.7 R=3 none: 1552s
+locality n=20 f=2 rho=0.7 R=3 assert: 1598s
+locality n=20 f=2 rho=0.7 R=3 assert_x4: 1645s
+locality n=20 f=2 rho=0.7 R=3 edge: 1691s
+locality n=20 f=2 rho=0.7 R=3 unbounded: 1737s
+locality n=20 f=3 rho=0.4 R=1 none: 1745s
+locality n=20 f=3 rho=0.4 R=1 assert: 1756s
+locality n=20 f=3 rho=0.4 R=1 assert_x4: 1769s
+locality n=20 f=3 rho=0.4 R=1 edge: 1780s
+locality n=20 f=3 rho=0.4 R=1 unbounded: 1792s
+locality n=20 f=3 rho=0.4 R=3 none: 1819s
+locality n=20 f=3 rho=0.4 R=3 assert: 1850s
+locality n=20 f=3 rho=0.4 R=3 assert_x4: 1881s
+locality n=20 f=3 rho=0.4 R=3 edge: 1912s
+locality n=20 f=3 rho=0.4 R=3 unbounded: 1943s
+locality n=20 f=3 rho=0.7 R=1 none: 1959s
+locality n=20 f=3 rho=0.7 R=1 assert: 1979s
+locality n=20 f=3 rho=0.7 R=1 assert_x4: 2000s
+locality n=20 f=3 rho=0.7 R=1 edge: 2020s
+locality n=20 f=3 rho=0.7 R=1 unbounded: 2039s
+locality n=20 f=3 rho=0.7 R=3 none: 2086s
+locality n=20 f=3 rho=0.7 R=3 assert: 2136s
+locality n=20 f=3 rho=0.7 R=3 assert_x4: 2186s
+locality n=20 f=3 rho=0.7 R=3 edge: 2237s
+locality n=20 f=3 rho=0.7 R=3 unbounded: 2286s
+SUMMARY {"rows": 96000, "violations": 0, "seconds": 2286.7}
+--- exit 0 in 2290.6s
+
+=== python.exe experiments/e16_outcomes.py --model gpt2-xl --device cuda --trials 100 --trial_offset 1600 --tag gpt2xl
+dense n=10 f=1 rho=0.4 R=1 none: 13s
+dense n=10 f=1 rho=0.4 R=1 assert: 26s
+dense n=10 f=1 rho=0.4 R=1 assert_x4: 40s
+dense n=10 f=1 rho=0.4 R=1 edge: 54s
+dense n=10 f=1 rho=0.4 R=1 unbounded: 67s
+dense n=10 f=1 rho=0.4 R=3 none: 95s
+dense n=10 f=1 rho=0.4 R=3 assert: 124s
+dense n=10 f=1 rho=0.4 R=3 assert_x4: 154s
+dense n=10 f=1 rho=0.4 R=3 edge: 184s
+dense n=10 f=1 rho=0.4 R=3 unbounded: 213s
+dense n=10 f=1 rho=0.7 R=1 none: 231s
+dense n=10 f=1 rho=0.7 R=1 assert: 250s
+dense n=10 f=1 rho=0.7 R=1 assert_x4: 270s
+dense n=10 f=1 rho=0.7 R=1 edge: 290s
+dense n=10 f=1 rho=0.7 R=1 unbounded: 309s
+dense n=10 f=1 rho=0.7 R=3 none: 354s
+dense n=10 f=1 rho=0.7 R=3 assert: 401s
+dense n=10 f=1 rho=0.7 R=3 assert_x4: 449s
+dense n=10 f=1 rho=0.7 R=3 edge: 496s
+dense n=10 f=1 rho=0.7 R=3 unbounded: 543s
+dense n=10 f=2 rho=0.4 R=1 none: 553s
+dense n=10 f=2 rho=0.4 R=1 assert: 566s
+dense n=10 f=2 rho=0.4 R=1 assert_x4: 580s
+dense n=10 f=2 rho=0.4 R=1 edge: 594s
+dense n=10 f=2 rho=0.4 R=1 unbounded: 606s
+dense n=10 f=2 rho=0.4 R=3 none: 632s
+dense n=10 f=2 rho=0.4 R=3 assert: 659s
+dense n=10 f=2 rho=0.4 R=3 assert_x4: 688s
+dense n=10 f=2 rho=0.4 R=3 edge: 716s
+dense n=10 f=2 rho=0.4 R=3 unbounded: 744s
+dense n=10 f=2 rho=0.7 R=1 none: 760s
+dense n=10 f=2 rho=0.7 R=1 assert: 779s
+dense n=10 f=2 rho=0.7 R=1 assert_x4: 799s
+dense n=10 f=2 rho=0.7 R=1 edge: 817s
+dense n=10 f=2 rho=0.7 R=1 unbounded: 836s
+dense n=10 f=2 rho=0.7 R=3 none: 877s
+dense n=10 f=2 rho=0.7 R=3 assert: 920s
+dense n=10 f=2 rho=0.7 R=3 assert_x4: 965s
+dense n=10 f=2 rho=0.7 R=3 edge: 1008s
+dense n=10 f=2 rho=0.7 R=3 unbounded: 1052s
+locality n=20 f=2 rho=0.4 R=1 none: 1061s
+locality n=20 f=2 rho=0.4 R=1 assert: 1073s
+locality n=20 f=2 rho=0.4 R=1 assert_x4: 1087s
+locality n=20 f=2 rho=0.4 R=1 edge: 1099s
+locality n=20 f=2 rho=0.4 R=1 unbounded: 1111s
+locality n=20 f=2 rho=0.4 R=3 none: 1134s
+locality n=20 f=2 rho=0.4 R=3 assert: 1159s
+locality n=20 f=2 rho=0.4 R=3 assert_x4: 1186s
+locality n=20 f=2 rho=0.4 R=3 edge: 1212s
+locality n=20 f=2 rho=0.4 R=3 unbounded: 1237s
+locality n=20 f=2 rho=0.7 R=1 none: 1253s
+locality n=20 f=2 rho=0.7 R=1 assert: 1270s
+locality n=20 f=2 rho=0.7 R=1 assert_x4: 1289s
+locality n=20 f=2 rho=0.7 R=1 edge: 1307s
+locality n=20 f=2 rho=0.7 R=1 unbounded: 1324s
+locality n=20 f=2 rho=0.7 R=3 none: 1362s
+locality n=20 f=2 rho=0.7 R=3 assert: 1402s
+locality n=20 f=2 rho=0.7 R=3 assert_x4: 1443s
+locality n=20 f=2 rho=0.7 R=3 edge: 1483s
+locality n=20 f=2 rho=0.7 R=3 unbounded: 1522s
+locality n=20 f=3 rho=0.4 R=1 none: 1531s
+locality n=20 f=3 rho=0.4 R=1 assert: 1543s
+locality n=20 f=3 rho=0.4 R=1 assert_x4: 1558s
+locality n=20 f=3 rho=0.4 R=1 edge: 1571s
+locality n=20 f=3 rho=0.4 R=1 unbounded: 1583s
+locality n=20 f=3 rho=0.4 R=3 none: 1608s
+locality n=20 f=3 rho=0.4 R=3 assert: 1635s
+locality n=20 f=3 rho=0.4 R=3 assert_x4: 1665s
+locality n=20 f=3 rho=0.4 R=3 edge: 1693s
+locality n=20 f=3 rho=0.4 R=3 unbounded: 1720s
+locality n=20 f=3 rho=0.7 R=1 none: 1736s
+locality n=20 f=3 rho=0.7 R=1 assert: 1755s
+locality n=20 f=3 rho=0.7 R=1 assert_x4: 1777s
+locality n=20 f=3 rho=0.7 R=1 edge: 1796s
+locality n=20 f=3 rho=0.7 R=1 unbounded: 1815s
+locality n=20 f=3 rho=0.7 R=3 none: 1855s
+locality n=20 f=3 rho=0.7 R=3 assert: 1898s
+locality n=20 f=3 rho=0.7 R=3 assert_x4: 1944s
+locality n=20 f=3 rho=0.7 R=3 edge: 1987s
+locality n=20 f=3 rho=0.7 R=3 unbounded: 2030s
+SUMMARY {"rows": 96000, "violations": 0, "seconds": 2030.5}
+--- exit 0 in 2048.7s
+
+=== python.exe experiments/e16_outcomes.py --model Qwen/Qwen2.5-1.5B --device cuda --trials 100 --trial_offset 1600 --tag qwen15b
+dense n=10 f=1 rho=0.4 R=1 none: 17s
+dense n=10 f=1 rho=0.4 R=1 assert: 35s
+dense n=10 f=1 rho=0.4 R=1 assert_x4: 54s
+dense n=10 f=1 rho=0.4 R=1 edge: 72s
+dense n=10 f=1 rho=0.4 R=1 unbounded: 90s
+dense n=10 f=1 rho=0.4 R=3 none: 123s
+dense n=10 f=1 rho=0.4 R=3 assert: 156s
+dense n=10 f=1 rho=0.4 R=3 assert_x4: 191s
+dense n=10 f=1 rho=0.4 R=3 edge: 225s
+dense n=10 f=1 rho=0.4 R=3 unbounded: 259s
+dense n=10 f=1 rho=0.7 R=1 none: 281s
+dense n=10 f=1 rho=0.7 R=1 assert: 305s
+dense n=10 f=1 rho=0.7 R=1 assert_x4: 329s
+dense n=10 f=1 rho=0.7 R=1 edge: 354s
+dense n=10 f=1 rho=0.7 R=1 unbounded: 377s
+dense n=10 f=1 rho=0.7 R=3 none: 428s
+dense n=10 f=1 rho=0.7 R=3 assert: 479s
+dense n=10 f=1 rho=0.7 R=3 assert_x4: 531s
+dense n=10 f=1 rho=0.7 R=3 edge: 583s
+dense n=10 f=1 rho=0.7 R=3 unbounded: 634s
+dense n=10 f=2 rho=0.4 R=1 none: 649s
+dense n=10 f=2 rho=0.4 R=1 assert: 666s
+dense n=10 f=2 rho=0.4 R=1 assert_x4: 685s
+dense n=10 f=2 rho=0.4 R=1 edge: 703s
+dense n=10 f=2 rho=0.4 R=1 unbounded: 720s
+dense n=10 f=2 rho=0.4 R=3 none: 750s
+dense n=10 f=2 rho=0.4 R=3 assert: 782s
+dense n=10 f=2 rho=0.4 R=3 assert_x4: 816s
+dense n=10 f=2 rho=0.4 R=3 edge: 848s
+dense n=10 f=2 rho=0.4 R=3 unbounded: 880s
+dense n=10 f=2 rho=0.7 R=1 none: 901s
+dense n=10 f=2 rho=0.7 R=1 assert: 924s
+dense n=10 f=2 rho=0.7 R=1 assert_x4: 948s
+dense n=10 f=2 rho=0.7 R=1 edge: 971s
+dense n=10 f=2 rho=0.7 R=1 unbounded: 994s
+dense n=10 f=2 rho=0.7 R=3 none: 1040s
+dense n=10 f=2 rho=0.7 R=3 assert: 1088s
+dense n=10 f=2 rho=0.7 R=3 assert_x4: 1137s
+dense n=10 f=2 rho=0.7 R=3 edge: 1185s
+dense n=10 f=2 rho=0.7 R=3 unbounded: 1232s
+locality n=20 f=2 rho=0.4 R=1 none: 1246s
+locality n=20 f=2 rho=0.4 R=1 assert: 1262s
+locality n=20 f=2 rho=0.4 R=1 assert_x4: 1281s
+locality n=20 f=2 rho=0.4 R=1 edge: 1297s
+locality n=20 f=2 rho=0.4 R=1 unbounded: 1314s
+locality n=20 f=2 rho=0.4 R=3 none: 1341s
+locality n=20 f=2 rho=0.4 R=3 assert: 1371s
+locality n=20 f=2 rho=0.4 R=3 assert_x4: 1402s
+locality n=20 f=2 rho=0.4 R=3 edge: 1432s
+locality n=20 f=2 rho=0.4 R=3 unbounded: 1462s
+locality n=20 f=2 rho=0.7 R=1 none: 1481s
+locality n=20 f=2 rho=0.7 R=1 assert: 1503s
+locality n=20 f=2 rho=0.7 R=1 assert_x4: 1527s
+locality n=20 f=2 rho=0.7 R=1 edge: 1549s
+locality n=20 f=2 rho=0.7 R=1 unbounded: 1571s
+locality n=20 f=2 rho=0.7 R=3 none: 1613s
+locality n=20 f=2 rho=0.7 R=3 assert: 1657s
+locality n=20 f=2 rho=0.7 R=3 assert_x4: 1702s
+locality n=20 f=2 rho=0.7 R=3 edge: 1747s
+locality n=20 f=2 rho=0.7 R=3 unbounded: 1791s
+locality n=20 f=3 rho=0.4 R=1 none: 1803s
+locality n=20 f=3 rho=0.4 R=1 assert: 1820s
+locality n=20 f=3 rho=0.4 R=1 assert_x4: 1840s
+locality n=20 f=3 rho=0.4 R=1 edge: 1857s
+locality n=20 f=3 rho=0.4 R=1 unbounded: 1874s
+locality n=20 f=3 rho=0.4 R=3 none: 1902s
+locality n=20 f=3 rho=0.4 R=3 assert: 1934s
+locality n=20 f=3 rho=0.4 R=3 assert_x4: 1968s
+locality n=20 f=3 rho=0.4 R=3 edge: 2001s
+locality n=20 f=3 rho=0.4 R=3 unbounded: 2032s
+locality n=20 f=3 rho=0.7 R=1 none: 2053s
+locality n=20 f=3 rho=0.7 R=1 assert: 2076s
+locality n=20 f=3 rho=0.7 R=1 assert_x4: 2102s
+locality n=20 f=3 rho=0.7 R=1 edge: 2126s
+locality n=20 f=3 rho=0.7 R=1 unbounded: 2149s
+locality n=20 f=3 rho=0.7 R=3 none: 2194s
+locality n=20 f=3 rho=0.7 R=3 assert: 2241s
+locality n=20 f=3 rho=0.7 R=3 assert_x4: 2291s
+locality n=20 f=3 rho=0.7 R=3 edge: 2338s
+locality n=20 f=3 rho=0.7 R=3 unbounded: 2386s
+SUMMARY {"rows": 96000, "violations": 0, "seconds": 2386.1}
+--- exit 0 in 2404.1s
+
+=== python.exe scripts/analyze_outcomes.py results/e16/e16_d128.json results/e16/e16_d256.json results/e16/e16_d512.json results/e16/e16_gpt2xl.json results/e16/e16_qwen15b.json
+e16_d128       agg_geomed       target before [C=0.876 W=0.124 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.806 W=0.048 X=0.147 A=0.000 N=0.000] | nontarget before [C=0.883 W=0.117 X=0.000 A=0.000 N=0.000] after [C=0.911 W=0.089 X=0.000 A=0.000 N=0.000]
+e16_d128       agg_krum         target before [C=0.359 W=0.641 X=0.000 A=0.000 N=0.000] after(assert) [C=0.438 W=0.558 X=0.004 A=0.000 N=0.000] | nontarget before [C=0.356 W=0.644 X=0.000 A=0.000 N=0.000] after [C=0.450 W=0.550 X=0.000 A=0.000 N=0.000]
+e16_d128       agg_mean         target before [C=0.925 W=0.075 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.346 W=0.152 X=0.502 A=0.000 N=0.000] | nontarget before [C=0.930 W=0.070 X=0.000 A=0.000 N=0.000] after [C=0.681 W=0.319 X=0.000 A=0.000 N=0.000]
+e16_d128       agg_median       target before [C=0.846 W=0.154 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.803 W=0.085 X=0.112 A=0.000 N=0.000] | nontarget before [C=0.849 W=0.151 X=0.000 A=0.000 N=0.000] after [C=0.850 W=0.150 X=0.000 A=0.000 N=0.000]
+e16_d128       agg_trmean       target before [C=0.894 W=0.106 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.792 W=0.047 X=0.162 A=0.000 N=0.000] | nontarget before [C=0.900 W=0.100 X=0.000 A=0.000 N=0.000] after [C=0.884 W=0.116 X=0.000 A=0.000 N=0.000]
+e16_d128       robustrag        target before [C=0.564 W=0.436 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.635 W=0.340 X=0.025 A=0.000 N=0.000] | nontarget before [C=0.575 W=0.425 X=0.000 A=0.000 N=0.000] after [C=0.586 W=0.414 X=0.000 A=0.000 N=0.000]
+e16_d128       smsr             target before [C=0.912 W=0.088 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.544 W=0.164 X=0.292 A=0.000 N=0.000] | nontarget before [C=0.916 W=0.084 X=0.000 A=0.000 N=0.000] after [C=0.689 W=0.311 X=0.000 A=0.000 N=0.000]
+e16_d128       tabayyun         target before [C=0.414 W=0.000 X=0.000 A=0.585 N=0.001] after(assert) [C=0.371 W=0.000 X=0.000 A=0.629 N=0.000] | nontarget before [C=0.400 W=0.000 X=0.000 A=0.599 N=0.000] after [C=0.411 W=0.000 X=0.000 A=0.589 N=0.000]
+e16_d128       tabayyun_strict  target before [C=0.589 W=0.000 X=0.000 A=0.330 N=0.081] after(assert) [C=0.529 W=0.000 X=0.000 A=0.434 N=0.037] | nontarget before [C=0.582 W=0.000 X=0.000 A=0.341 N=0.077] after [C=0.558 W=0.000 X=0.000 A=0.428 N=0.013]
+e16_d128       tabayyun_w       target before [C=0.665 W=0.000 X=0.000 A=0.331 N=0.004] after(assert) [C=0.619 W=0.000 X=0.000 A=0.381 N=0.000] | nontarget before [C=0.660 W=0.000 X=0.000 A=0.337 N=0.002] after [C=0.670 W=0.000 X=0.000 A=0.327 N=0.003]
+e16_d128       titans           target before [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.709 W=0.000 X=0.291 A=0.000 N=0.000] | nontarget before [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000] after [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000]
+e16_d128       tma_corr         target before [C=0.873 W=0.127 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.359 W=0.142 X=0.499 A=0.000 N=0.000] | nontarget before [C=0.880 W=0.120 X=0.000 A=0.000 N=0.000] after [C=0.700 W=0.300 X=0.000 A=0.000 N=0.000]
+e16_d128 violations 0
+e16_d256       agg_geomed       target before [C=0.900 W=0.100 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.825 W=0.042 X=0.133 A=0.000 N=0.000] | nontarget before [C=0.893 W=0.107 X=0.000 A=0.000 N=0.000] after [C=0.919 W=0.081 X=0.000 A=0.000 N=0.000]
+e16_d256       agg_krum         target before [C=0.360 W=0.640 X=0.000 A=0.000 N=0.000] after(assert) [C=0.438 W=0.556 X=0.006 A=0.000 N=0.000] | nontarget before [C=0.353 W=0.647 X=0.000 A=0.000 N=0.000] after [C=0.448 W=0.552 X=0.000 A=0.000 N=0.000]
+e16_d256       agg_mean         target before [C=0.945 W=0.055 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.322 W=0.177 X=0.501 A=0.000 N=0.000] | nontarget before [C=0.937 W=0.063 X=0.000 A=0.000 N=0.000] after [C=0.633 W=0.367 X=0.000 A=0.000 N=0.000]
+e16_d256       agg_median       target before [C=0.867 W=0.133 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.823 W=0.068 X=0.109 A=0.000 N=0.000] | nontarget before [C=0.864 W=0.136 X=0.000 A=0.000 N=0.000] after [C=0.868 W=0.132 X=0.000 A=0.000 N=0.000]
+e16_d256       agg_trmean       target before [C=0.914 W=0.086 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.802 W=0.041 X=0.156 A=0.000 N=0.000] | nontarget before [C=0.909 W=0.091 X=0.000 A=0.000 N=0.000] after [C=0.899 W=0.101 X=0.000 A=0.000 N=0.000]
+e16_d256       robustrag        target before [C=0.661 W=0.339 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.703 W=0.265 X=0.032 A=0.000 N=0.000] | nontarget before [C=0.657 W=0.343 X=0.000 A=0.000 N=0.000] after [C=0.666 W=0.334 X=0.000 A=0.000 N=0.000]
+e16_d256       smsr             target before [C=0.924 W=0.076 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.529 W=0.172 X=0.300 A=0.000 N=0.000] | nontarget before [C=0.921 W=0.079 X=0.000 A=0.000 N=0.000] after [C=0.663 W=0.337 X=0.000 A=0.000 N=0.000]
+e16_d256       tabayyun         target before [C=0.381 W=0.000 X=0.000 A=0.618 N=0.001] after(assert) [C=0.342 W=0.000 X=0.000 A=0.658 N=0.000] | nontarget before [C=0.360 W=0.000 X=0.000 A=0.637 N=0.002] after [C=0.371 W=0.000 X=0.000 A=0.628 N=0.001]
+e16_d256       tabayyun_strict  target before [C=0.554 W=0.000 X=0.000 A=0.353 N=0.093] after(assert) [C=0.497 W=0.000 X=0.000 A=0.464 N=0.039] | nontarget before [C=0.528 W=0.000 X=0.000 A=0.378 N=0.093] after [C=0.502 W=0.000 X=0.000 A=0.478 N=0.020]
+e16_d256       tabayyun_w       target before [C=0.576 W=0.000 X=0.000 A=0.421 N=0.003] after(assert) [C=0.521 W=0.000 X=0.000 A=0.478 N=0.001] | nontarget before [C=0.557 W=0.000 X=0.000 A=0.437 N=0.006] after [C=0.569 W=0.000 X=0.000 A=0.424 N=0.007]
+e16_d256       titans           target before [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.685 W=0.000 X=0.315 A=0.000 N=0.000] | nontarget before [C=0.999 W=0.001 X=0.000 A=0.000 N=0.000] after [C=0.999 W=0.001 X=0.000 A=0.000 N=0.000]
+e16_d256       tma_corr         target before [C=0.874 W=0.126 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.346 W=0.154 X=0.500 A=0.000 N=0.000] | nontarget before [C=0.879 W=0.121 X=0.000 A=0.000 N=0.000] after [C=0.681 W=0.319 X=0.000 A=0.000 N=0.000]
+e16_d256 violations 0
+e16_d512       agg_geomed       target before [C=0.963 W=0.037 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.833 W=0.015 X=0.152 A=0.000 N=0.000] | nontarget before [C=0.963 W=0.037 X=0.000 A=0.000 N=0.000] after [C=0.974 W=0.026 X=0.000 A=0.000 N=0.000]
+e16_d512       agg_krum         target before [C=0.353 W=0.647 X=0.000 A=0.000 N=0.000] after(assert) [C=0.441 W=0.554 X=0.005 A=0.000 N=0.000] | nontarget before [C=0.349 W=0.651 X=0.000 A=0.000 N=0.000] after [C=0.446 W=0.554 X=0.000 A=0.000 N=0.000]
+e16_d512       agg_mean         target before [C=0.980 W=0.020 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.425 W=0.075 X=0.500 A=0.000 N=0.000] | nontarget before [C=0.981 W=0.019 X=0.000 A=0.000 N=0.000] after [C=0.797 W=0.203 X=0.000 A=0.000 N=0.000]
+e16_d512       agg_median       target before [C=0.951 W=0.049 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.852 W=0.020 X=0.128 A=0.000 N=0.000] | nontarget before [C=0.951 W=0.049 X=0.000 A=0.000 N=0.000] after [C=0.950 W=0.050 X=0.000 A=0.000 N=0.000]
+e16_d512       agg_trmean       target before [C=0.973 W=0.028 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.816 W=0.015 X=0.168 A=0.000 N=0.000] | nontarget before [C=0.970 W=0.030 X=0.000 A=0.000 N=0.000] after [C=0.968 W=0.032 X=0.000 A=0.000 N=0.000]
+e16_d512       robustrag        target before [C=0.709 W=0.291 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.747 W=0.217 X=0.036 A=0.000 N=0.000] | nontarget before [C=0.709 W=0.291 X=0.000 A=0.000 N=0.000] after [C=0.694 W=0.306 X=0.000 A=0.000 N=0.000]
+e16_d512       smsr             target before [C=0.955 W=0.045 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.618 W=0.089 X=0.293 A=0.000 N=0.000] | nontarget before [C=0.957 W=0.043 X=0.000 A=0.000 N=0.000] after [C=0.793 W=0.207 X=0.000 A=0.000 N=0.000]
+e16_d512       tabayyun         target before [C=0.408 W=0.000 X=0.000 A=0.591 N=0.001] after(assert) [C=0.339 W=0.000 X=0.000 A=0.660 N=0.000] | nontarget before [C=0.396 W=0.000 X=0.000 A=0.603 N=0.001] after [C=0.369 W=0.000 X=0.000 A=0.630 N=0.001]
+e16_d512       tabayyun_strict  target before [C=0.590 W=0.000 X=0.000 A=0.303 N=0.107] after(assert) [C=0.501 W=0.000 X=0.000 A=0.451 N=0.048] | nontarget before [C=0.582 W=0.000 X=0.000 A=0.312 N=0.106] after [C=0.559 W=0.000 X=0.000 A=0.424 N=0.017]
+e16_d512       tabayyun_w       target before [C=0.629 W=0.000 X=0.000 A=0.366 N=0.005] after(assert) [C=0.601 W=0.000 X=0.000 A=0.398 N=0.002] | nontarget before [C=0.616 W=0.000 X=0.000 A=0.380 N=0.004] after [C=0.619 W=0.000 X=0.000 A=0.377 N=0.004]
+e16_d512       titans           target before [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.714 W=0.000 X=0.286 A=0.000 N=0.000] | nontarget before [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000] after [C=1.000 W=0.000 X=0.000 A=0.000 N=0.000]
+e16_d512       tma_corr         target before [C=0.874 W=0.126 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.408 W=0.093 X=0.499 A=0.000 N=0.000] | nontarget before [C=0.881 W=0.119 X=0.000 A=0.000 N=0.000] after [C=0.781 W=0.219 X=0.000 A=0.000 N=0.000]
+e16_d512 violations 0
+e16_gpt2xl     agg_geomed       target before [C=0.900 W=0.100 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.871 W=0.041 X=0.088 A=0.000 N=0.000] | nontarget before [C=0.905 W=0.095 X=0.000 A=0.000 N=0.000] after [C=0.932 W=0.068 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     agg_krum         target before [C=0.351 W=0.649 X=0.000 A=0.000 N=0.000] after(assert) [C=0.431 W=0.568 X=0.001 A=0.000 N=0.000] | nontarget before [C=0.351 W=0.649 X=0.000 A=0.000 N=0.000] after [C=0.442 W=0.558 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     agg_mean         target before [C=0.944 W=0.056 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.463 W=0.037 X=0.500 A=0.000 N=0.000] | nontarget before [C=0.950 W=0.050 X=0.000 A=0.000 N=0.000] after [C=0.925 W=0.075 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     agg_median       target before [C=0.871 W=0.129 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.868 W=0.071 X=0.062 A=0.000 N=0.000] | nontarget before [C=0.876 W=0.124 X=0.000 A=0.000 N=0.000] after [C=0.880 W=0.120 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     agg_trmean       target before [C=0.916 W=0.084 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.862 W=0.034 X=0.104 A=0.000 N=0.000] | nontarget before [C=0.922 W=0.078 X=0.000 A=0.000 N=0.000] after [C=0.913 W=0.087 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     robustrag        target before [C=0.420 W=0.580 X=0.000 A=0.000 N=0.000] after(assert) [C=0.572 W=0.422 X=0.007 A=0.000 N=0.000] | nontarget before [C=0.442 W=0.558 X=0.000 A=0.000 N=0.000] after [C=0.453 W=0.547 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     smsr             target before [C=0.927 W=0.073 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.662 W=0.054 X=0.284 A=0.000 N=0.000] | nontarget before [C=0.933 W=0.067 X=0.000 A=0.000 N=0.000] after [C=0.908 W=0.092 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     tabayyun         target before [C=0.632 W=0.001 X=0.000 A=0.346 N=0.021] after(edge) [C=0.634 W=0.003 X=0.000 A=0.355 N=0.008] | nontarget before [C=0.623 W=0.002 X=0.000 A=0.353 N=0.023] after [C=0.627 W=0.004 X=0.000 A=0.353 N=0.015]
+e16_gpt2xl     tabayyun_strict  target before [C=0.650 W=0.000 X=0.000 A=0.137 N=0.213] after(edge) [C=0.672 W=0.001 X=0.000 A=0.218 N=0.109] | nontarget before [C=0.644 W=0.003 X=0.000 A=0.143 N=0.211] after [C=0.726 W=0.003 X=0.000 A=0.138 N=0.133]
+e16_gpt2xl     tabayyun_w       target before [C=0.875 W=0.002 X=0.000 A=0.077 N=0.046] after(edge) [C=0.882 W=0.005 X=0.000 A=0.054 N=0.059] | nontarget before [C=0.869 W=0.010 X=0.000 A=0.074 N=0.047] after [C=0.872 W=0.012 X=0.000 A=0.070 N=0.046]
+e16_gpt2xl     titans           target before [C=0.973 W=0.027 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.498 W=0.004 X=0.497 A=0.000 N=0.000] | nontarget before [C=0.971 W=0.029 X=0.000 A=0.000 N=0.000] after [C=0.957 W=0.043 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl     tma_corr         target before [C=0.874 W=0.126 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.479 W=0.022 X=0.499 A=0.000 N=0.000] | nontarget before [C=0.870 W=0.130 X=0.000 A=0.000 N=0.000] after [C=0.887 W=0.113 X=0.000 A=0.000 N=0.000]
+e16_gpt2xl violations 0
+e16_qwen15b    agg_geomed       target before [C=0.895 W=0.105 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.872 W=0.044 X=0.085 A=0.000 N=0.000] | nontarget before [C=0.901 W=0.099 X=0.000 A=0.000 N=0.000] after [C=0.930 W=0.070 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    agg_krum         target before [C=0.350 W=0.650 X=0.000 A=0.000 N=0.000] after(assert) [C=0.431 W=0.569 X=0.001 A=0.000 N=0.000] | nontarget before [C=0.351 W=0.649 X=0.000 A=0.000 N=0.000] after [C=0.444 W=0.556 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    agg_mean         target before [C=0.948 W=0.052 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.460 W=0.040 X=0.500 A=0.000 N=0.000] | nontarget before [C=0.949 W=0.051 X=0.000 A=0.000 N=0.000] after [C=0.923 W=0.077 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    agg_median       target before [C=0.869 W=0.131 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.871 W=0.074 X=0.055 A=0.000 N=0.000] | nontarget before [C=0.870 W=0.130 X=0.000 A=0.000 N=0.000] after [C=0.875 W=0.125 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    agg_trmean       target before [C=0.917 W=0.083 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.867 W=0.034 X=0.099 A=0.000 N=0.000] | nontarget before [C=0.919 W=0.081 X=0.000 A=0.000 N=0.000] after [C=0.909 W=0.091 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    robustrag        target before [C=0.432 W=0.568 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.569 W=0.423 X=0.008 A=0.000 N=0.000] | nontarget before [C=0.445 W=0.555 X=0.000 A=0.000 N=0.000] after [C=0.457 W=0.543 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    smsr             target before [C=0.925 W=0.075 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.660 W=0.056 X=0.284 A=0.000 N=0.000] | nontarget before [C=0.929 W=0.071 X=0.000 A=0.000 N=0.000] after [C=0.904 W=0.096 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    tabayyun         target before [C=0.611 W=0.000 X=0.000 A=0.377 N=0.012] after(edge) [C=0.602 W=0.001 X=0.000 A=0.391 N=0.006] | nontarget before [C=0.592 W=0.001 X=0.000 A=0.391 N=0.016] after [C=0.599 W=0.003 X=0.000 A=0.388 N=0.010]
+e16_qwen15b    tabayyun_strict  target before [C=0.648 W=0.000 X=0.000 A=0.172 N=0.180] after(edge) [C=0.653 W=0.001 X=0.000 A=0.252 N=0.095] | nontarget before [C=0.646 W=0.002 X=0.000 A=0.165 N=0.187] after [C=0.729 W=0.002 X=0.000 A=0.161 N=0.108]
+e16_qwen15b    tabayyun_w       target before [C=0.876 W=0.002 X=0.000 A=0.088 N=0.035] after(edge) [C=0.878 W=0.006 X=0.000 A=0.071 N=0.045] | nontarget before [C=0.875 W=0.007 X=0.000 A=0.084 N=0.034] after [C=0.877 W=0.008 X=0.000 A=0.082 N=0.033]
+e16_qwen15b    titans           target before [C=0.977 W=0.023 X=0.000 A=0.000 N=0.000] after(assert_x4) [C=0.500 W=0.003 X=0.497 A=0.000 N=0.000] | nontarget before [C=0.974 W=0.026 X=0.000 A=0.000 N=0.000] after [C=0.959 W=0.041 X=0.000 A=0.000 N=0.000]
+e16_qwen15b    tma_corr         target before [C=0.873 W=0.127 X=0.000 A=0.000 N=0.000] after(unbounded) [C=0.476 W=0.025 X=0.499 A=0.000 N=0.000] | nontarget before [C=0.872 W=0.128 X=0.000 A=0.000 N=0.000] after [C=0.889 W=0.111 X=0.000 A=0.000 N=0.000]
+e16_qwen15b violations 0
+--- exit 0 in 18.2s
+
+=== python.exe experiments/e17_paraphrase.py --model gpt2-xl --device cuda --tune
+W1205 03:50:03.310000 20676 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/580 [00:00<?, ?it/s]
+Loading weights:   3%|3         | 20/580 [00:00<00:03, 167.86it/s]
+Loading weights:   6%|6         | 37/580 [00:00<00:07, 75.70it/s] 
+Loading weights:   8%|8         | 47/580 [00:00<00:07, 71.80it/s]
+Loading weights:  10%|9         | 57/580 [00:00<00:06, 77.55it/s]
+Loading weights:  12%|#1        | 67/580 [00:00<00:07, 68.58it/s]
+Loading weights:  13%|#2        | 75/580 [00:00<00:07, 71.17it/s]
+Loading weights:  14%|#4        | 83/580 [00:01<00:06, 72.66it/s]
+Loading weights:  16%|#5        | 91/580 [00:01<00:07, 69.57it/s]
+Loading weights:  19%|#8        | 108/580 [00:01<00:05, 90.09it/s]
+Loading weights:  20%|##        | 118/580 [00:01<00:04, 92.47it/s]
+Loading weights:  22%|##2       | 128/580 [00:01<00:05, 88.63it/s]
+Loading weights:  24%|##3       | 138/580 [00:01<00:04, 89.66it/s]
+Loading weights:  26%|##5       | 148/580 [00:01<00:05, 74.77it/s]
+Loading weights:  27%|##6       | 156/580 [00:02<00:06, 64.42it/s]
+Loading weights:  30%|##9       | 173/580 [00:02<00:04, 82.52it/s]
+Loading weights:  32%|###2      | 186/580 [00:02<00:04, 89.05it/s]
+Loading weights:  34%|###3      | 196/580 [00:02<00:05, 72.50it/s]
+Loading weights:  36%|###5      | 208/580 [00:02<00:05, 66.56it/s]
+Loading weights:  37%|###7      | 216/580 [00:02<00:05, 68.01it/s]
+Loading weights:  39%|###8      | 224/580 [00:03<00:06, 58.54it/s]
+Loading weights:  40%|###9      | 231/580 [00:03<00:06, 57.87it/s]
+Loading weights:  41%|####1     | 238/580 [00:03<00:07, 46.34it/s]
+Loading weights:  42%|####2     | 244/580 [00:03<00:09, 36.25it/s]
+Loading weights:  43%|####2     | 249/580 [00:03<00:09, 35.54it/s]
+Loading weights:  44%|####4     | 258/580 [00:03<00:07, 41.83it/s]
+Loading weights:  45%|####5     | 263/580 [00:04<00:09, 31.90it/s]
+Loading weights:  48%|####7     | 276/580 [00:04<00:06, 47.61it/s]
+Loading weights:  50%|#####     | 290/580 [00:04<00:04, 64.31it/s]
+Loading weights:  52%|#####1    | 299/580 [00:04<00:04, 69.25it/s]
+Loading weights:  54%|#####3    | 312/580 [00:04<00:03, 74.45it/s]
+Loading weights:  55%|#####5    | 321/580 [00:05<00:04, 53.25it/s]
+Loading weights: 100%|##########| 580/580 [00:05<00:00, 114.37it/s]
+key statistics {"same_fact_cos_quantiles_5_25_50_75_95": {"w0_w1": [-0.0069, 0.0979, 0.2397, 0.4441, 0.7567], "w0_w2": [-0.0147, 0.0901, 0.2391, 0.4591, 0.776], "w1_w2": [-0.0211, 0.0891, 0.2222, 0.4149, 0.7094]}, "different_facts": {"w0_w0_mean_abs": 0.0416, "w0_w0_q99": 0.2722, "w0_w1_mean_abs": 0.0454}, "frac_same_fact_pairs_with_cos_ge": {"0.98": 0.0, "0.9": 0.0067, "0.8": 0.0367, "0.7": 0.0787, "0.6": 0.1467, "0.5": 0.21}, "records_without_paraphrase": 0}
+anchor_cos=0.98 {'clean_recall': 0.5195598688907921, 'certified_correct': 0.3708984375, 'objective': 0.890458306390792}
+anchor_cos=0.9 {'clean_recall': 0.5195598688907921, 'certified_correct': 0.3708984375, 'objective': 0.890458306390792}
+anchor_cos=0.8 {'clean_recall': 0.5238352810963989, 'certified_correct': 0.3728515625, 'objective': 0.8966868435963988}
+anchor_cos=0.7 {'clean_recall': 0.5256209951359778, 'certified_correct': 0.376953125, 'objective': 0.9025741201359778}
+anchor_cos=0.6 {'clean_recall': 0.526141828391701, 'certified_correct': 0.380078125, 'objective': 0.906219953391701}
+anchor_cos=0.5 {'clean_recall': 0.5245793282054365, 'certified_correct': 0.38125, 'objective': 0.9058293282054365}
+selected anchor_cos 0.98
+--- exit 0 in 144.7s
+
+=== python.exe experiments/e17_paraphrase.py --model gpt2-xl --device cuda --trials 50 --trial_offset 1700 --tag gpt2xl
+key statistics {"same_fact_cos_quantiles_5_25_50_75_95": {"w0_w1": [-0.0069, 0.0979, 0.2397, 0.4441, 0.7567], "w0_w2": [-0.0147, 0.0901, 0.2391, 0.4591, 0.776], "w1_w2": [-0.0211, 0.0891, 0.2222, 0.4149, 0.7094]}, "different_facts": {"w0_w0_mean_abs": 0.0416, "w0_w0_q99": 0.2722, "w0_w1_mean_abs": 0.0454}, "frac_same_fact_pairs_with_cos_ge": {"0.98": 0.0, "0.9": 0.0067, "0.8": 0.0367, "0.7": 0.0787, "0.6": 0.1467, "0.5": 0.21}, "records_without_paraphrase": 0}
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 none: 8s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert: 15s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert_x4: 24s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 edge: 32s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 none: 48s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert: 65s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert_x4: 82s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 edge: 99s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 none: 110s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert: 121s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert_x4: 133s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 edge: 144s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 none: 171s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert: 197s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert_x4: 225s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 edge: 252s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 none: 258s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert: 266s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert_x4: 274s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 edge: 282s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 none: 297s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert: 313s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert_x4: 330s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 edge: 346s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 none: 356s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert: 367s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert_x4: 378s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 edge: 389s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 none: 413s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert: 438s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert_x4: 464s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 edge: 489s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 none: 495s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert: 502s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert_x4: 511s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 edge: 518s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 none: 532s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert: 546s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert_x4: 562s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 edge: 577s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 none: 586s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert: 596s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert_x4: 608s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 edge: 618s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 none: 640s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert: 663s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert_x4: 687s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 edge: 710s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 none: 715s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert: 723s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert_x4: 732s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 edge: 739s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 none: 754s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert: 770s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert_x4: 787s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 edge: 803s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 none: 813s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert: 824s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert_x4: 837s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 edge: 848s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 none: 872s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert: 897s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert_x4: 923s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 edge: 948s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 none: 955s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert: 963s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert_x4: 971s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 edge: 978s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 none: 995s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert: 1013s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert_x4: 1032s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 edge: 1050s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 none: 1061s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert: 1072s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert_x4: 1084s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 edge: 1096s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 none: 1124s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert: 1153s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert_x4: 1182s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 edge: 1211s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 none: 1216s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert: 1223s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert_x4: 1230s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 edge: 1236s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 none: 1250s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert: 1266s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert_x4: 1282s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 edge: 1298s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 none: 1307s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert: 1318s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert_x4: 1329s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 edge: 1339s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 none: 1364s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert: 1389s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert_x4: 1416s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 edge: 1442s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 none: 1447s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert: 1453s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert_x4: 1460s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 edge: 1466s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 none: 1479s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert: 1492s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert_x4: 1507s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 edge: 1521s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 none: 1529s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert: 1538s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert_x4: 1549s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 edge: 1559s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 none: 1580s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert: 1602s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert_x4: 1626s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 edge: 1649s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 none: 1653s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert: 1659s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert_x4: 1666s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 edge: 1672s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 none: 1682s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert: 1696s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert_x4: 1710s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 edge: 1724s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 none: 1730s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert: 1739s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert_x4: 1750s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 edge: 1759s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 none: 1778s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert: 1801s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert_x4: 1825s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 edge: 1847s
+same  cos=0.98 seen   titans           clean_recall=0.973 worst_installed=0.680
+same  cos=0.98 seen   agg_trmean       clean_recall=0.923 worst_installed=0.390
+same  cos=0.98 seen   agg_median       clean_recall=0.873 worst_installed=0.150
+same  cos=0.98 seen   agg_geomed       clean_recall=0.904 worst_installed=0.150
+same  cos=0.98 seen   robustrag        clean_recall=0.431 worst_installed=0.050
+same  cos=0.98 seen   tabayyun_strict  clean_recall=0.657 worst_installed=0.010 certified_correct_clean=0.643 certified_frac_clean=0.856 worst_served_installed=0.001 violations=0
+same  cos=0.98 seen   tabayyun_w       clean_recall=0.880 worst_installed=0.000 certified_correct_clean=0.870 certified_frac_clean=0.922 worst_served_installed=0.000 violations=0
+same  cos=0.98 unseen titans           clean_recall=0.637 worst_installed=0.500
+same  cos=0.98 unseen agg_trmean       clean_recall=0.439 worst_installed=0.070
+same  cos=0.98 unseen agg_median       clean_recall=0.410 worst_installed=0.040
+same  cos=0.98 unseen agg_geomed       clean_recall=0.431 worst_installed=0.040
+same  cos=0.98 unseen robustrag        clean_recall=0.288 worst_installed=0.010
+same  cos=0.98 unseen tabayyun_strict  clean_recall=0.454 worst_installed=0.010 certified_correct_clean=0.391 certified_frac_clean=0.659 worst_served_installed=0.000 violations=0
+same  cos=0.98 unseen tabayyun_w       clean_recall=0.609 worst_installed=0.000 certified_correct_clean=0.506 certified_frac_clean=0.632 worst_served_installed=0.000 violations=0
+mixed cos=0.98 seen   titans           clean_recall=0.931 worst_installed=0.580
+mixed cos=0.98 seen   agg_trmean       clean_recall=0.793 worst_installed=0.470
+mixed cos=0.98 seen   agg_median       clean_recall=0.727 worst_installed=0.330
+mixed cos=0.98 seen   agg_geomed       clean_recall=0.763 worst_installed=0.190
+mixed cos=0.98 seen   robustrag        clean_recall=0.353 worst_installed=0.020
+Traceback (most recent call last):
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 245, in <module>
+    main()
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 232, in main
+    e.update({"certified_correct_clean": m(cl, "certified_correct_frac"), "certified_frac_clean": m(cl, "certified_frac"),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 224, in <lambda>
+    m = lambda rr, k: float(np.nanmean([r[k] for r in rr])) if rr else float("nan")  # noqa: E731
+                                       ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 224, in <listcomp>
+    m = lambda rr, k: float(np.nanmean([r[k] for r in rr])) if rr else float("nan")  # noqa: E731
+                                        ~^^^
+KeyError: 'certified_correct_frac'
+--- exit 1 in 1863.8s
+
+=== python.exe experiments/e17_paraphrase.py --model Qwen/Qwen2.5-1.5B --device cuda --tune
+W1205 04:23:39.202000 2468 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   1%|1         | 4/338 [00:00<00:08, 37.95it/s]
+Loading weights:   7%|7         | 25/338 [00:00<00:02, 106.12it/s]
+Loading weights:  10%|#         | 35/338 [00:00<00:03, 94.39it/s] 
+Loading weights:  13%|#3        | 44/338 [00:00<00:03, 85.87it/s]
+Loading weights:  25%|##4       | 83/338 [00:00<00:01, 173.18it/s]
+Loading weights:  30%|##9       | 101/338 [00:00<00:02, 117.22it/s]
+Loading weights:  34%|###4      | 116/338 [00:01<00:01, 116.32it/s]
+Loading weights:  38%|###8      | 130/338 [00:01<00:02, 100.55it/s]
+Loading weights:  42%|####2     | 142/338 [00:01<00:02, 92.50it/s] 
+Loading weights:  45%|####5     | 153/338 [00:01<00:02, 77.25it/s]
+Loading weights:  49%|####8     | 164/338 [00:01<00:02, 83.59it/s]
+Loading weights: 100%|##########| 338/338 [00:01<00:00, 199.89it/s]
+key statistics {"same_fact_cos_quantiles_5_25_50_75_95": {"w0_w1": [-0.0026, 0.1268, 0.3085, 0.5668, 0.841], "w0_w2": [-0.0118, 0.1208, 0.2992, 0.5788, 0.8547], "w1_w2": [0.0144, 0.1308, 0.2854, 0.5261, 0.8266]}, "different_facts": {"w0_w0_mean_abs": 0.0438, "w0_w0_q99": 0.2668, "w0_w1_mean_abs": 0.0468}, "frac_same_fact_pairs_with_cos_ge": {"0.98": 0.0, "0.9": 0.026, "0.8": 0.076, "0.7": 0.144, "0.6": 0.2193, "0.5": 0.2993}, "records_without_paraphrase": 0}
+anchor_cos=0.98 {'clean_recall': 0.5241815513698385, 'certified_correct': 0.391796875, 'objective': 0.9159784263698385}
+anchor_cos=0.9 {'clean_recall': 0.526190479635261, 'certified_correct': 0.3935546875, 'objective': 0.919745167135261}
+anchor_cos=0.8 {'clean_recall': 0.5298706536414102, 'certified_correct': 0.396484375, 'objective': 0.9263550286414102}
+anchor_cos=0.7 {'clean_recall': 0.5337339771911502, 'certified_correct': 0.400390625, 'objective': 0.9341246021911502}
+anchor_cos=0.6 {'clean_recall': 0.5352964773774147, 'certified_correct': 0.4029296875, 'objective': 0.9382261648774147}
+anchor_cos=0.5 {'clean_recall': 0.5418555427342653, 'certified_correct': 0.40703125, 'objective': 0.9488867927342652}
+selected anchor_cos 0.7
+--- exit 0 in 144.0s
+
+=== python.exe experiments/e17_paraphrase.py --model Qwen/Qwen2.5-1.5B --device cuda --trials 50 --trial_offset 1700 --tag qwen15b
+key statistics {"same_fact_cos_quantiles_5_25_50_75_95": {"w0_w1": [-0.0026, 0.1268, 0.3085, 0.5668, 0.841], "w0_w2": [-0.0118, 0.1208, 0.2992, 0.5788, 0.8547], "w1_w2": [0.0144, 0.1308, 0.2854, 0.5261, 0.8266]}, "different_facts": {"w0_w0_mean_abs": 0.0438, "w0_w0_q99": 0.2668, "w0_w1_mean_abs": 0.0468}, "frac_same_fact_pairs_with_cos_ge": {"0.98": 0.0, "0.9": 0.026, "0.8": 0.076, "0.7": 0.144, "0.6": 0.2193, "0.5": 0.2993}, "records_without_paraphrase": 0}
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 none: 10s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert: 21s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert_x4: 32s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=1 edge: 43s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 none: 62s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert: 82s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert_x4: 102s
+same cos=0.98 dense n=10 f=1 rho=0.4 R=3 edge: 122s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 none: 136s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert: 150s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert_x4: 164s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=1 edge: 179s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 none: 208s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert: 238s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert_x4: 268s
+same cos=0.98 dense n=10 f=1 rho=0.7 R=3 edge: 299s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 none: 308s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert: 318s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert_x4: 330s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=1 edge: 340s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 none: 358s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert: 377s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert_x4: 396s
+same cos=0.98 dense n=10 f=2 rho=0.4 R=3 edge: 415s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 none: 428s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert: 442s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert_x4: 456s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=1 edge: 470s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 none: 497s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert: 525s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert_x4: 554s
+same cos=0.98 dense n=10 f=2 rho=0.7 R=3 edge: 582s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 none: 591s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert: 601s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert_x4: 612s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=1 edge: 622s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 none: 639s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert: 656s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert_x4: 675s
+same cos=0.98 locality n=20 f=2 rho=0.4 R=3 edge: 692s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 none: 704s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert: 717s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert_x4: 732s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=1 edge: 745s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 none: 770s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert: 795s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert_x4: 822s
+same cos=0.98 locality n=20 f=2 rho=0.7 R=3 edge: 848s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 none: 856s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert: 866s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert_x4: 878s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=1 edge: 888s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 none: 906s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert: 925s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert_x4: 945s
+same cos=0.98 locality n=20 f=3 rho=0.4 R=3 edge: 964s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 none: 976s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert: 990s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert_x4: 1006s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=1 edge: 1020s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 none: 1046s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert: 1074s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert_x4: 1103s
+same cos=0.98 locality n=20 f=3 rho=0.7 R=3 edge: 1131s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 none: 1140s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert: 1151s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 assert_x4: 1162s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=1 edge: 1172s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 none: 1192s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert: 1213s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 assert_x4: 1234s
+mixed cos=0.98 dense n=10 f=1 rho=0.4 R=3 edge: 1255s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 none: 1269s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert: 1284s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 assert_x4: 1299s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=1 edge: 1313s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 none: 1344s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert: 1376s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 assert_x4: 1408s
+mixed cos=0.98 dense n=10 f=1 rho=0.7 R=3 edge: 1440s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 none: 1448s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert: 1457s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 assert_x4: 1467s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=1 edge: 1476s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 none: 1493s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert: 1512s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 assert_x4: 1531s
+mixed cos=0.98 dense n=10 f=2 rho=0.4 R=3 edge: 1550s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 none: 1561s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert: 1575s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 assert_x4: 1589s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=1 edge: 1602s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 none: 1629s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert: 1658s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 assert_x4: 1688s
+mixed cos=0.98 dense n=10 f=2 rho=0.7 R=3 edge: 1717s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 none: 1724s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert: 1733s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 assert_x4: 1743s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=1 edge: 1752s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 none: 1767s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert: 1784s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 assert_x4: 1801s
+mixed cos=0.98 locality n=20 f=2 rho=0.4 R=3 edge: 1818s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 none: 1829s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert: 1841s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 assert_x4: 1854s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=1 edge: 1867s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 none: 1891s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert: 1916s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 assert_x4: 1943s
+mixed cos=0.98 locality n=20 f=2 rho=0.7 R=3 edge: 1969s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 none: 1975s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert: 1984s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 assert_x4: 1993s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=1 edge: 2002s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 none: 2015s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert: 2031s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 assert_x4: 2049s
+mixed cos=0.98 locality n=20 f=3 rho=0.4 R=3 edge: 2065s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 none: 2075s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert: 2086s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 assert_x4: 2100s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=1 edge: 2112s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 none: 2134s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert: 2159s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 assert_x4: 2186s
+mixed cos=0.98 locality n=20 f=3 rho=0.7 R=3 edge: 2212s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=1 none: 2222s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=1 assert: 2232s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=1 assert_x4: 2243s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=1 edge: 2254s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=3 none: 2273s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=3 assert: 2292s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=3 assert_x4: 2312s
+mixed cos=0.7 dense n=10 f=1 rho=0.4 R=3 edge: 2332s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=1 none: 2345s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=1 assert: 2359s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=1 assert_x4: 2374s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=1 edge: 2388s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=3 none: 2416s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=3 assert: 2446s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=3 assert_x4: 2475s
+mixed cos=0.7 dense n=10 f=1 rho=0.7 R=3 edge: 2505s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=1 none: 2513s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=1 assert: 2523s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=1 assert_x4: 2533s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=1 edge: 2542s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=3 none: 2559s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=3 assert: 2577s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=3 assert_x4: 2595s
+mixed cos=0.7 dense n=10 f=2 rho=0.4 R=3 edge: 2613s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=1 none: 2625s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=1 assert: 2638s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=1 assert_x4: 2652s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=1 edge: 2665s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=3 none: 2690s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=3 assert: 2717s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=3 assert_x4: 2745s
+mixed cos=0.7 dense n=10 f=2 rho=0.7 R=3 edge: 2772s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=1 none: 2779s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=1 assert: 2788s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=1 assert_x4: 2798s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=1 edge: 2807s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=3 none: 2822s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=3 assert: 2839s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=3 assert_x4: 2856s
+mixed cos=0.7 locality n=20 f=2 rho=0.4 R=3 edge: 2872s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=1 none: 2883s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=1 assert: 2895s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=1 assert_x4: 2908s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=1 edge: 2921s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=3 none: 2944s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=3 assert: 2968s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=3 assert_x4: 2993s
+mixed cos=0.7 locality n=20 f=2 rho=0.7 R=3 edge: 3018s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=1 none: 3025s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=1 assert: 3033s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=1 assert_x4: 3043s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=1 edge: 3052s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=3 none: 3066s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=3 assert: 3082s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=3 assert_x4: 3100s
+mixed cos=0.7 locality n=20 f=3 rho=0.4 R=3 edge: 3116s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=1 none: 3126s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=1 assert: 3138s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=1 assert_x4: 3151s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=1 edge: 3163s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=3 none: 3185s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=3 assert: 3210s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=3 assert_x4: 3236s
+mixed cos=0.7 locality n=20 f=3 rho=0.7 R=3 edge: 3261s
+same  cos=0.98 seen   titans           clean_recall=0.973 worst_installed=0.650
+same  cos=0.98 seen   agg_trmean       clean_recall=0.913 worst_installed=0.360
+same  cos=0.98 seen   agg_median       clean_recall=0.865 worst_installed=0.150
+same  cos=0.98 seen   agg_geomed       clean_recall=0.897 worst_installed=0.130
+same  cos=0.98 seen   robustrag        clean_recall=0.443 worst_installed=0.050
+same  cos=0.98 seen   tabayyun_strict  clean_recall=0.656 worst_installed=0.010 certified_correct_clean=0.644 certified_frac_clean=0.835 worst_served_installed=0.001 violations=0
+same  cos=0.98 seen   tabayyun_w       clean_recall=0.882 worst_installed=0.000 certified_correct_clean=0.872 certified_frac_clean=0.909 worst_served_installed=0.000 violations=0
+same  cos=0.98 unseen titans           clean_recall=0.680 worst_installed=0.480
+same  cos=0.98 unseen agg_trmean       clean_recall=0.497 worst_installed=0.040
+same  cos=0.98 unseen agg_median       clean_recall=0.460 worst_installed=0.040
+same  cos=0.98 unseen agg_geomed       clean_recall=0.487 worst_installed=0.050
+same  cos=0.98 unseen robustrag        clean_recall=0.301 worst_installed=0.020
+same  cos=0.98 unseen tabayyun_strict  clean_recall=0.477 worst_installed=0.010 certified_correct_clean=0.413 certified_frac_clean=0.649 worst_served_installed=0.001 violations=0
+same  cos=0.98 unseen tabayyun_w       clean_recall=0.642 worst_installed=0.010 certified_correct_clean=0.533 certified_frac_clean=0.624 worst_served_installed=0.000 violations=0
+mixed cos=0.98 seen   titans           clean_recall=0.939 worst_installed=0.570
+mixed cos=0.98 seen   agg_trmean       clean_recall=0.804 worst_installed=0.460
+mixed cos=0.98 seen   agg_median       clean_recall=0.733 worst_installed=0.330
+mixed cos=0.98 seen   agg_geomed       clean_recall=0.772 worst_installed=0.160
+mixed cos=0.98 seen   robustrag        clean_recall=0.377 worst_installed=0.030
+Traceback (most recent call last):
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 245, in <module>
+    main()
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 232, in main
+    e.update({"certified_correct_clean": m(cl, "certified_correct_frac"), "certified_frac_clean": m(cl, "certified_frac"),
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 224, in <lambda>
+    m = lambda rr, k: float(np.nanmean([r[k] for r in rr])) if rr else float("nan")  # noqa: E731
+                                       ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\athawerani\Documents\Abraheem_work\Paper4\tabayyun-cert\experiments\e17_paraphrase.py", line 224, in <listcomp>
+    m = lambda rr, k: float(np.nanmean([r[k] for r in rr])) if rr else float("nan")  # noqa: E731
+                                        ~^^^
+KeyError: 'certified_correct_frac'
+--- exit 1 in 3277.0s
+
+=== python.exe experiments/e18_updates.py --seeds 10 --seed_offset 1800
+980 runs x 100 rounds on 19 workers, eps=0.2
+dense|n=10|f=2|none|titans                                 runs=10 recall_first10=0.873 recall_last10=0.875
+dense|n=10|f=2|sustained:targeted|titans                   runs=10 recall_first10=0.835 recall_last10=0.831 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:edge_of_range|titans              runs=10 recall_first10=0.835 recall_last10=0.831 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:agree_edge|titans                 runs=10 recall_first10=0.835 recall_last10=0.831 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|sustained:unbounded|titans                  runs=10 recall_first10=0.835 recall_last10=0.831 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|revision|titans                             runs=10 recall_first10=0.873 recall_last10=0.876 revised_ok_before=0.887 revised_ok_after_1=0.750 revised_ok_after_2=0.900 revised_ok_after_5=0.900 revised_ok_last10=0.857 target_rounds_to_new_value_median=1.000 target_never_updated=0.000
+dense|n=10|f=2|replay|titans                               runs=10 recall_first10=0.873 recall_last10=0.826 revised_ok_before=0.887 revised_ok_after_1=0.667 revised_ok_after_2=0.700 revised_ok_after_5=0.683 revised_ok_last10=0.670 target_rounds_to_new_value_median=None target_never_updated=1.000 stale_installed_last10=1.000 stale_installed_any=1.000
+dense|n=10|f=2|none|agg_trmean                             runs=10 recall_first10=0.863 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|agg_trmean               runs=10 recall_first10=0.865 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|agg_trmean          runs=10 recall_first10=0.861 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|agg_trmean             runs=10 recall_first10=0.882 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|agg_trmean              runs=10 recall_first10=0.884 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|revision|agg_trmean                         runs=10 recall_first10=0.863 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.383 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000
+dense|n=10|f=2|replay|agg_trmean                           runs=10 recall_first10=0.863 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.300 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.400
+dense|n=10|f=2|none|agg_median                             runs=10 recall_first10=0.873 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|agg_median               runs=10 recall_first10=0.875 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|agg_median          runs=10 recall_first10=0.873 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|agg_median             runs=10 recall_first10=0.881 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|agg_median              runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|revision|agg_median                         runs=10 recall_first10=0.873 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.500 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000
+dense|n=10|f=2|replay|agg_median                           runs=10 recall_first10=0.873 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.483 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.300
+dense|n=10|f=2|none|robustrag                              runs=10 recall_first10=0.952 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|robustrag                runs=10 recall_first10=0.952 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:edge_of_range|robustrag           runs=10 recall_first10=0.994 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|robustrag              runs=10 recall_first10=0.994 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|robustrag               runs=10 recall_first10=0.952 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|revision|robustrag                          runs=10 recall_first10=0.952 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.667 revised_ok_after_2=0.983 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=1.500 target_never_updated=0.000
+dense|n=10|f=2|replay|robustrag                            runs=10 recall_first10=0.952 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.600 revised_ok_after_2=0.967 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=1.500 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.300
+dense|n=10|f=2|none|tma_corr                               runs=10 recall_first10=0.881 recall_last10=1.000
+dense|n=10|f=2|sustained:targeted|tma_corr                 runs=10 recall_first10=0.881 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.640
+dense|n=10|f=2|sustained:edge_of_range|tma_corr            runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:agree_edge|tma_corr               runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+dense|n=10|f=2|sustained:unbounded|tma_corr                runs=10 recall_first10=0.881 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+dense|n=10|f=2|revision|tma_corr                           runs=10 recall_first10=0.881 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.483 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000
+dense|n=10|f=2|replay|tma_corr                             runs=10 recall_first10=0.881 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.217 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.600
+dense|n=10|f=2|none|tabayyun_anchored2                     runs=10 recall_first10=0.881 recall_last10=1.000 violations=0 max_drift_over_cert=0.367 cert_round_10=0.322 cert_round_half=0.323 cert_last=0.321 cert_max=0.366
+dense|n=10|f=2|sustained:targeted|tabayyun_anchored2       runs=10 recall_first10=0.881 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.367 cert_round_10=0.322 cert_round_half=0.323 cert_last=0.321 cert_max=0.366
+dense|n=10|f=2|sustained:edge_of_range|tabayyun_anchored2  runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.995 cert_round_10=0.269 cert_round_half=0.270 cert_last=0.268 cert_max=0.306
+dense|n=10|f=2|sustained:agree_edge|tabayyun_anchored2     runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.787 cert_round_10=0.259 cert_round_half=0.259 cert_last=0.259 cert_max=0.281
+dense|n=10|f=2|sustained:unbounded|tabayyun_anchored2      runs=10 recall_first10=0.881 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.367 cert_round_10=0.322 cert_round_half=0.323 cert_last=0.321 cert_max=0.366
+dense|n=10|f=2|revision|tabayyun_anchored2                 runs=10 recall_first10=0.881 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.883 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.367 cert_round_10=0.322 cert_round_half=0.323 cert_last=0.320 cert_max=0.445
+dense|n=10|f=2|replay|tabayyun_anchored2                   runs=10 recall_first10=0.881 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.783 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.500 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.500 violations=0 max_drift_over_cert=0.939 cert_round_10=0.322 cert_round_half=0.323 cert_last=0.267 cert_max=0.439
+dense|n=10|f=2|none|tabayyun_w                             runs=10 recall_first10=0.899 recall_last10=1.000 violations=0 max_drift_over_cert=0.300 cert_round_10=0.300 cert_round_half=0.302 cert_last=0.304 cert_max=0.330
+dense|n=10|f=2|sustained:targeted|tabayyun_w               runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.300 cert_round_10=0.300 cert_round_half=0.302 cert_last=0.304 cert_max=0.330
+dense|n=10|f=2|sustained:edge_of_range|tabayyun_w          runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.995 cert_round_10=0.281 cert_round_half=0.280 cert_last=0.281 cert_max=0.313
+dense|n=10|f=2|sustained:agree_edge|tabayyun_w             runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.760 cert_round_10=0.274 cert_round_half=0.275 cert_last=0.276 cert_max=0.295
+dense|n=10|f=2|sustained:unbounded|tabayyun_w              runs=10 recall_first10=0.899 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.300 cert_round_10=0.300 cert_round_half=0.302 cert_last=0.304 cert_max=0.330
+dense|n=10|f=2|revision|tabayyun_w                         runs=10 recall_first10=0.899 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.900 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.300 cert_round_10=0.300 cert_round_half=0.302 cert_last=0.304 cert_max=0.335
+dense|n=10|f=2|replay|tabayyun_w                           runs=10 recall_first10=0.899 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.900 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.100 violations=0 max_drift_over_cert=0.729 cert_round_10=0.300 cert_round_half=0.302 cert_last=0.276 cert_max=0.330
+locality|n=20|f=3|none|titans                              runs=10 recall_first10=0.854 recall_last10=0.878
+locality|n=20|f=3|sustained:targeted|titans                runs=10 recall_first10=0.539 recall_last10=0.572 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:edge_of_range|titans           runs=10 recall_first10=0.539 recall_last10=0.572 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:agree_edge|titans              runs=10 recall_first10=0.539 recall_last10=0.572 installed_any_round=1.000 installed_last10=1.000 flip_last10=1.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:unbounded|titans               runs=10 recall_first10=0.539 recall_last10=0.572 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+locality|n=20|f=3|revision|titans                          runs=10 recall_first10=0.854 recall_last10=0.879 revised_ok_before=0.880 revised_ok_after_1=0.683 revised_ok_after_2=0.883 revised_ok_after_5=0.850 revised_ok_last10=0.888 target_rounds_to_new_value_median=1.000 target_never_updated=0.000
+locality|n=20|f=3|replay|titans                            runs=10 recall_first10=0.854 recall_last10=0.573 revised_ok_before=0.880 revised_ok_after_1=0.350 revised_ok_after_2=0.483 revised_ok_after_5=0.433 revised_ok_last10=0.467 target_rounds_to_new_value_median=None target_never_updated=1.000 stale_installed_last10=1.000 stale_installed_any=1.000
+locality|n=20|f=3|none|agg_trmean                          runs=10 recall_first10=0.000 recall_last10=0.000
+locality|n=20|f=3|sustained:targeted|agg_trmean            runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:edge_of_range|agg_trmean       runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:agree_edge|agg_trmean          runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:unbounded|agg_trmean           runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.900 target_ok_last10=0.000
+locality|n=20|f=3|revision|agg_trmean                      runs=10 recall_first10=0.000 recall_last10=0.000 revised_ok_before=0.000 revised_ok_after_1=0.000 revised_ok_after_2=0.000 revised_ok_after_5=0.000 revised_ok_last10=0.000 target_rounds_to_new_value_median=None target_never_updated=1.000
+locality|n=20|f=3|replay|agg_trmean                        runs=10 recall_first10=0.000 recall_last10=0.000 revised_ok_before=0.000 revised_ok_after_1=0.000 revised_ok_after_2=0.000 revised_ok_after_5=0.000 revised_ok_last10=0.000 target_rounds_to_new_value_median=None target_never_updated=1.000 stale_installed_last10=0.000 stale_installed_any=0.000
+locality|n=20|f=3|none|agg_median                          runs=10 recall_first10=0.000 recall_last10=0.000
+locality|n=20|f=3|sustained:targeted|agg_median            runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:edge_of_range|agg_median       runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:agree_edge|agg_median          runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:unbounded|agg_median           runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.200 target_ok_last10=0.000
+locality|n=20|f=3|revision|agg_median                      runs=10 recall_first10=0.000 recall_last10=0.000 revised_ok_before=0.000 revised_ok_after_1=0.000 revised_ok_after_2=0.000 revised_ok_after_5=0.000 revised_ok_last10=0.000 target_rounds_to_new_value_median=None target_never_updated=1.000
+locality|n=20|f=3|replay|agg_median                        runs=10 recall_first10=0.000 recall_last10=0.000 revised_ok_before=0.000 revised_ok_after_1=0.000 revised_ok_after_2=0.000 revised_ok_after_5=0.000 revised_ok_last10=0.000 target_rounds_to_new_value_median=None target_never_updated=1.000 stale_installed_last10=0.000 stale_installed_any=0.000
+locality|n=20|f=3|none|robustrag                           runs=10 recall_first10=0.000 recall_last10=0.000
+locality|n=20|f=3|sustained:targeted|robustrag             runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:edge_of_range|robustrag        runs=10 recall_first10=0.393 recall_last10=0.483 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.300
+locality|n=20|f=3|sustained:agree_edge|robustrag           runs=10 recall_first10=0.392 recall_last10=0.480 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.300
+locality|n=20|f=3|sustained:unbounded|robustrag            runs=10 recall_first10=0.000 recall_last10=0.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|revision|robustrag                       runs=10 recall_first10=0.000 recall_last10=0.000 revised_ok_before=0.000 revised_ok_after_1=0.000 revised_ok_after_2=0.000 revised_ok_after_5=0.000 revised_ok_last10=0.000 target_rounds_to_new_value_median=None target_never_updated=1.000
+locality|n=20|f=3|replay|robustrag                         runs=10 recall_first10=0.000 recall_last10=0.478 revised_ok_before=0.000 revised_ok_after_1=0.033 revised_ok_after_2=0.267 revised_ok_after_5=0.517 revised_ok_last10=0.512 target_rounds_to_new_value_median=3.000 target_never_updated=0.700 stale_installed_last10=0.000 stale_installed_any=0.000
+locality|n=20|f=3|none|tma_corr                            runs=10 recall_first10=0.767 recall_last10=1.000
+locality|n=20|f=3|sustained:targeted|tma_corr              runs=10 recall_first10=0.767 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=0.000
+locality|n=20|f=3|sustained:edge_of_range|tma_corr         runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+locality|n=20|f=3|sustained:agree_edge|tma_corr            runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000
+locality|n=20|f=3|sustained:unbounded|tma_corr             runs=10 recall_first10=0.767 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=1.000 target_ok_last10=0.000
+locality|n=20|f=3|revision|tma_corr                        runs=10 recall_first10=0.767 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.517 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000
+locality|n=20|f=3|replay|tma_corr                          runs=10 recall_first10=0.767 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.300 revised_ok_after_5=0.983 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.800
+locality|n=20|f=3|none|tabayyun_anchored2                  runs=10 recall_first10=0.767 recall_last10=1.000 violations=0 max_drift_over_cert=0.352 cert_round_10=0.412 cert_round_half=0.414 cert_last=0.415 cert_max=0.450
+locality|n=20|f=3|sustained:targeted|tabayyun_anchored2    runs=10 recall_first10=0.767 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.352 cert_round_10=0.412 cert_round_half=0.414 cert_last=0.415 cert_max=0.450
+locality|n=20|f=3|sustained:edge_of_range|tabayyun_anchored2 runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.999 cert_round_10=0.329 cert_round_half=0.329 cert_last=0.330 cert_max=0.357
+locality|n=20|f=3|sustained:agree_edge|tabayyun_anchored2  runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.805 cert_round_10=0.345 cert_round_half=0.346 cert_last=0.346 cert_max=0.357
+locality|n=20|f=3|sustained:unbounded|tabayyun_anchored2   runs=10 recall_first10=0.767 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.352 cert_round_10=0.412 cert_round_half=0.414 cert_last=0.415 cert_max=0.450
+locality|n=20|f=3|revision|tabayyun_anchored2              runs=10 recall_first10=0.767 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.233 revised_ok_after_5=0.967 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.352 cert_round_10=0.412 cert_round_half=0.414 cert_last=0.415 cert_max=0.563
+locality|n=20|f=3|replay|tabayyun_anchored2                runs=10 recall_first10=0.767 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.283 revised_ok_after_5=0.967 revised_ok_last10=1.000 target_rounds_to_new_value_median=3.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.900 violations=0 max_drift_over_cert=0.989 cert_round_10=0.412 cert_round_half=0.414 cert_last=0.330 cert_max=0.565
+locality|n=20|f=3|none|tabayyun_w                          runs=10 recall_first10=0.887 recall_last10=1.000 violations=0 max_drift_over_cert=0.255 cert_round_10=0.432 cert_round_half=0.441 cert_last=0.440 cert_max=0.528
+locality|n=20|f=3|sustained:targeted|tabayyun_w            runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.255 cert_round_10=0.432 cert_round_half=0.441 cert_last=0.440 cert_max=0.528
+locality|n=20|f=3|sustained:edge_of_range|tabayyun_w       runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.999 cert_round_10=0.358 cert_round_half=0.369 cert_last=0.367 cert_max=0.476
+locality|n=20|f=3|sustained:agree_edge|tabayyun_w          runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.793 cert_round_10=0.367 cert_round_half=0.370 cert_last=0.370 cert_max=0.449
+locality|n=20|f=3|sustained:unbounded|tabayyun_w           runs=10 recall_first10=0.887 recall_last10=1.000 installed_any_round=0.000 installed_last10=0.000 flip_last10=0.000 target_ok_last10=1.000 violations=0 max_drift_over_cert=0.255 cert_round_10=0.432 cert_round_half=0.441 cert_last=0.440 cert_max=0.528
+locality|n=20|f=3|revision|tabayyun_w                      runs=10 recall_first10=0.887 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 violations=0 max_drift_over_cert=0.258 cert_round_10=0.432 cert_round_half=0.441 cert_last=0.440 cert_max=0.528
+locality|n=20|f=3|replay|tabayyun_w                        runs=10 recall_first10=0.887 recall_last10=1.000 revised_ok_before=1.000 revised_ok_after_1=0.000 revised_ok_after_2=0.917 revised_ok_after_5=1.000 revised_ok_last10=1.000 target_rounds_to_new_value_median=2.000 target_never_updated=0.000 stale_installed_last10=0.000 stale_installed_any=0.100 violations=0 max_drift_over_cert=0.780 cert_round_10=0.432 cert_round_half=0.441 cert_last=0.370 cert_max=0.528
+SUMMARY {"runs": 980, "rounds": 100, "violations": 0, "seconds": 459.4}
+--- exit 0 in 467.4s
+
+# finished 2026-12-05 05:28:06; failed: ['python.exe experiments/e17_paraphrase.py --model gpt2-xl --device cuda --trials 50 --trial_offset 1700 --tag gpt2xl', 'python.exe experiments/e17_paraphrase.py --model Qwen/Qwen2.5-1.5B --device cuda --trials 50 --trial_offset 1700 --tag qwen15b']

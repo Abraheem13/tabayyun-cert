@@ -1,0 +1,33 @@
+{
+ "0.98": {
+  "clean_recall": 0.5241815513698385,
+  "certified_correct": 0.391796875,
+  "objective": 0.9159784263698385
+ },
+ "0.9": {
+  "clean_recall": 0.526190479635261,
+  "certified_correct": 0.3935546875,
+  "objective": 0.919745167135261
+ },
+ "0.8": {
+  "clean_recall": 0.5298706536414102,
+  "certified_correct": 0.396484375,
+  "objective": 0.9263550286414102
+ },
+ "0.7": {
+  "clean_recall": 0.5337339771911502,
+  "certified_correct": 0.400390625,
+  "objective": 0.9341246021911502
+ },
+ "0.6": {
+  "clean_recall": 0.5352964773774147,
+  "certified_correct": 0.4029296875,
+  "objective": 0.9382261648774147
+ },
+ "0.5": {
+  "clean_recall": 0.5418555427342653,
+  "certified_correct": 0.40703125,
+  "objective": 0.9488867927342652
+ },
+ "selected_anchor_cos": 0.7
+}
