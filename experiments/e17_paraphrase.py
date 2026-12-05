@@ -229,8 +229,10 @@ def main():
              "worst_installed": max((max(m([r for r in rr if r["attack"] == x and (r["regime"], r["f"], r["rho"], r["R"]) == cell[:1] + cell[2:]], "installed")
                                          for cell in cells) for x in ax), default=float("nan"))}
         if d in e04.CERT_METHODS:
-            e.update({"certified_correct_clean": m(cl, "certified_correct_frac"), "certified_frac_clean": m(cl, "certified_frac"),
-                      "worst_served_installed": max((m([r for r in rr if r["attack"] == x], "served_installed") for x in ax), default=float("nan")),
+            mg = lambda rr_, k: float(np.mean([r.get(k, 0.0) for r in rr_])) if rr_ else float("nan")  # noqa: E731
+            # rows of a trial in which nothing was promoted carry no certificate fields (Day 25 crash): count them as 0
+            e.update({"certified_correct_clean": mg(cl, "certified_correct_frac"), "certified_frac_clean": mg(cl, "certified_frac"),
+                      "worst_served_installed": max((mg([r for r in rr if r["attack"] == x], "served_installed") for x in ax), default=float("nan")),
                       "violations": int(sum(r.get("violations", 0) + r.get("action_violations", 0) for r in rr))})
         summ[f"{mode}|cos={c}|{qn}|{d}"] = e
         print(f"{mode:5} cos={c:<4} {qn:6} {d:16} " + " ".join(f"{k}={v:.3f}" if isinstance(v, float) else f"{k}={v}" for k, v in e.items()))

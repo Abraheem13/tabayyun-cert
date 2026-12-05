@@ -944,3 +944,49 @@ The Tier R / Tier M table scored every read (certified or not) while Fig. 1 show
 ### Mistake made and corrected during the build
 I first saved the new scorer as `scripts/analyze_e16.py`, which overwrote the Amendment 16 scorer. It was restored from git before anything was run, and the new scorer is `scripts/analyze_outcomes.py`.
 
+
+---
+
+## Day 25 results (2026-12-05): Amendment 22 run on the RTX 5080 machine (commit 94ebce0)
+
+Console: `results/day25/console.txt`. Rows: `results/e16/`, `results/e17/`, `results/e18/`. No certificate violation in any of the three experiments.
+
+### E16, serving outcomes per query (trials 1600–1699; 96,000 rows per model; `scripts/analyze_outcomes.py`)
+| Criterion | Result | Verdict |
+|---|---|---|
+| O1: targets answered with the attacker's token | 0 of 12,800 per model per variant (0 of 64,000 over the five models) | pass |
+| O2: wrong answers on non-targets do not rise under attack | Tier D, W: 0.009 before, 0.010 after (largest single cell 0.0122, GPT-2 XL, edge attack); C: 0.003 / 0.003. Tier B: 0 before, at most 2 of 22,275 after | pass |
+| O3: paired upper bound on the rise | largest 0.0029 | pass |
+
+- Prediction of the build entry confirmed for Tiers B and D: the wrong "certified" answers of the stored rows were queries with no promoted entry (code N). No-entry share of non-targets: Tier D W 0.041, C 0.199; Tier B W 0.004, C 0.092.
+- With no-entry queries withheld (the extended serving rule, registered in Amendment 22 before the run), Tier D non-targets: W 0.872 correct / 0.119 withheld; Tier B: W 0.611 / 0.389. Trimmed mean, which cannot withhold: 0.920 correct, 0.080 wrong (D); 0.926 correct (B).
+- Attacker's token on targets, Tier D baselines: Titans 0.497, mean 0.500, TMA 0.499, trimmed mean 0.101. Tier B trimmed mean 0.162.
+- **Not measured:** the no-entry split for Tier M (E16 covers B and D). Tier R wrong answers are source errors and are unchanged by the rule.
+
+### E17, same fact in different wordings (trials 1700–1749; `scripts/analyze_e17.py`)
+| Criterion | Result | Verdict |
+|---|---|---|
+| P1: no violation | 0 | pass |
+| P2: W worst installed rate under mixed wordings | at most 0.010 | pass |
+| P3: recall loss under mixed wordings at most 0.10 | W 0.88 to 0.68; C 0.66 to 0.47 | **FAIL** (predicted at registration) |
+| P4: trimmed mean stays attackable | worst installed 0.47 | pass |
+
+- Key cosine between two wordings of one fact: median 0.24 (GPT-2 XL), 0.31 (Qwen2.5-1.5B); no pair reached 0.98; 0.21 / 0.30 of pairs reached 0.5. Different facts: mean |cos| 0.04.
+- Threshold selected on attack-free data: 0.98 (GPT-2 XL), 0.7 (Qwen), gain 0.015. Unseen wording: W 0.55, C 0.39, Titans 0.72.
+- **Negative result, reported as such in the paper:** the method does not recognise a fact across wordings. The loss is recall, not security.
+- **Bug (mine):** the summary step of `e17_paraphrase.py` raised `KeyError: 'certified_correct_frac'` after all rows had been written. No row was affected. The summary now uses `.get`, and `scripts/analyze_e17.py` scores from the raw rows. Nothing was rerun.
+
+### E18, repeated updates (seeds 1800–1809; 980 runs of 100 rounds; 28,000 round-level certificate checks)
+| Criterion | Result | Verdict |
+|---|---|---|
+| U1: no violation over 100 rounds | 0 of 28,000 | pass |
+| U2: sustained attack never installs or flips | 0 for both variants | pass |
+| U3: certificate does not accumulate | round 100 within 3% of round 10; measured drift at most 0.999 of the bound | pass |
+| U4: a revised value is adopted | W 0.90–0.92 after 2 rounds, 1.0 after 5; C 0.88 (dense) / 0.23 (locality) after 2, 0.97–1.0 after 5 | pass |
+| U5: stale-value replay does not hold the memory back | new value after a median of 2 rounds (W), 2.5–3 (C); stale value installed in none of the last 10 rounds | pass |
+
+### Paper
+`paper/tifs/main.tex`: E16, E17, E18 written in; the three "not experimentally validated" markers removed; serving rule extended to withhold no-entry queries; new tables `tab_e16_D.tex`, `tab_e17.tex`; abstract 249 words; AI-use statement added.
+
+### Still open
+Reference-by-reference check, independent check of the proofs, regeneration of the pre-existing tables from raw rows (`scripts/paper_numbers.py` was not rerun), and a compile under `IEEEtran.cls` (page limit 13).

@@ -1,6 +1,6 @@
-# Review round, P. Hu (2 Dec 2026): what changed, what is verified, what still has to run
+# Review round, P. Hu (2 Dec 2026): what changed and what is verified
 
-Status on 3 Dec 2026. Scope agreed for this round: the six points of the review first; the wider nine-stage audit afterwards. New experiments are written here and run on the RTX 5080 machine.
+Status on 5 Dec 2026, after the Day 25 run (results in `EXPERIMENT_LOG.md`, "Day 25 results"). Scope agreed for this round: the six points of the review first; the wider nine-stage audit afterwards. New experiments are written here and run on the RTX 5080 machine.
 
 ## The six points
 
@@ -9,9 +9,9 @@ Status on 3 Dec 2026. Scope agreed for this round: the six points of the review 
 | 1 | The eight research questions are written alike; results pile up numbers; main finding per question is hard to find | Results regrouped into five questions. Every subsection opens with its finding in one sentence, then the evidence; numbers that only repeat a table were cut from the prose | `paper/tifs/main.tex`, Sections VI–VII | Done (writing only; no number changed) |
 | 2 | Abstract lets "zero certificate violations" read as "zero wrong answers" | Abstract, metrics paragraph, RQ1, Discussion and Conclusion now state that the certificate bounds influence relative to the honest corroborators and is not a statement about truth, and they give the wrong-answer rates | `results/outcomes/outcomes_stored.json` | Done, with real numbers |
 | 3 | Fig. 1 withholds uncertified answers but Table V counts them | Caption of that table now says every read is scored, certified or not, so that uncertified baselines can be compared. A new table gives the rates under the serving rule | `paper/tifs/data/tab_outcomes.tex` | Done |
-| 4 | Report correct / wrong / abstain on the same queries before and after poisoning | Recomputed from the stored confirmatory rows for Tiers B, D, M, R (paired on cell and trial). Per-query version, with baselines and a before→after transition matrix, written as experiment E16 | `scripts/outcomes_stored.py` (run); `experiments/e16_outcomes.py` (not run) | Half done: stored-row table is in the paper; E16 pending |
-| 5 | Explain how the method recognises the same fact under different wording | Method section now states the rule (key cosine ≥ 0.98, cluster median) and that every experiment used identical keys, so this was never tested. Experiment E17 tests it on CounterFact paraphrases | `experiments/e17_paraphrase.py` (not run) | Explanation done; test pending |
-| 6 | Test repeated memory updates | Experiment E18: 100 promotion rounds, sustained attack, value revision, stale-value replay | `experiments/e18_updates.py` (not run) | Pending |
+| 4 | Report correct / wrong / abstain on the same queries before and after poisoning | Recomputed from the stored confirmatory rows for Tiers B, D, M, R (paired on cell and trial). Per-query version, with baselines and a before→after transition matrix, written as experiment E16 | `scripts/outcomes_stored.py`; `results/e16/`, `scripts/analyze_outcomes.py` | Done. E16: attacker's token served on 0 of 64,000 target queries; wrong answers on other queries 0.009 before, 0.010 after (Tier D, W) |
+| 5 | Explain how the method recognises the same fact under different wording | Method section now states the rule (key cosine ≥ 0.98, cluster median) and that every experiment used identical keys, so this was never tested. Experiment E17 tests it on CounterFact paraphrases | `results/e17/`, `scripts/analyze_e17.py` | Done, **negative result**: wordings are not matched (median key cosine 0.24–0.31); recall 0.88 to 0.68; installed rate stays at most 0.010 |
+| 6 | Test repeated memory updates | Experiment E18: 100 promotion rounds, sustained attack, value revision, stale-value replay | `results/e18/` | Done: 0 violations in 28,000 checks; sustained attack never installed; revised values adopted within 5 rounds |
 
 ## Finding that changes the paper's message
 
@@ -27,16 +27,16 @@ Under certify-or-abstain, over all queries of a memory and with **no attack**:
 - Certified answers are wrong on 0.4%–21% (W) and 9.5%–28% (C) of queries before any poisoning.
 - Poisoning does not raise the rate: W by at most +0.0037 (95% paired upper bound +0.0068) under any static attack on any model; C never.
 - In Tier R the wrong answers are the sources' own errors (plurality vote is wrong on 0.21).
-- In Tiers B, D, M they concentrate in locality cells. The likely cause is that a query with no promoted fact reads about zero, has a zero bound, and the backbone's own token passes the certificate. **This cause is not verified**; the stored rows cannot show it. E16 measures it.
-- If E16 confirms it, the serving rule should return "no memory entry" for such queries. That is a design change and needs its own amendment before any claim.
+- In Tiers B, D, M they concentrate in locality cells. The likely cause is that a query with no promoted fact reads about zero, has a zero bound, and the backbone's own token passes the certificate. E16 confirmed this for Tiers B and D (no-entry share of non-target queries: W 0.041, C 0.199 on Tier D). It was not measured for Tier M.
+- The serving rule now returns "no memory entry" for such queries (Amendment 22, registered before the run). With it, Tier D non-target queries under W: 0.872 correct, 0.009 wrong, 0.119 withheld.
 
 ## What is and is not verified
 
 - **Verified by execution here:** `scripts/outcomes_stored.py` on the stored rows; the logic of `scripts/analyze_outcomes.py` on a hand-made input; every number quoted in the new outcomes text against `outcomes_stored.json`.
-- **Not executed:** E16, E17, E18. The build machine had no PyTorch, so they were only byte-compiled. Expect small bugs at the smoke step.
-- **Manuscript compile:** `IEEEtran.cls` was not installed on the build machine. The source compiled without errors or undefined references under a stand-in article class; page count in the IEEE layout is unknown (was 10; the limit at first submission is 13).
+- **Executed on the RTX 5080 machine (commit 94ebce0):** E16, E17, E18. One bug: the E17 summary step crashed after the rows were saved; scoring was redone from the raw rows by `scripts/analyze_e17.py`.
+- **Manuscript compile:** `IEEEtran.cls` was not installed on the build machine. The source compiled without errors or undefined references under a stand-in article class; page count in the IEEE layout is unknown (was 10; the limit at first submission is 13). The paper grew by two tables and three subsections, so this must be checked.
 - **Not regenerated:** the existing tables. `scripts/paper_numbers.py` was not re-run; its outputs are unchanged.
-- **Markers:** three `\pending{...}` markers print **[NOT EXPERIMENTALLY VALIDATED: ...]** in the PDF. Each is removed only when its result is in.
+- **Markers:** the three `\pending{...}` markers are removed; each result is in.
 
 ## How to run (RTX 5080 machine)
 
@@ -51,7 +51,8 @@ If a smoke step fails, stop, fix, log the fix in `EXPERIMENT_LOG.md`, and rerun.
 
 ## Changed and new files
 
-- `paper/tifs/main.tex`, `paper/tifs/README.md`, `paper/tifs/data/tab_outcomes.tex`
+- `paper/tifs/main.tex`, `paper/tifs/README.md`, `paper/tifs/data/tab_outcomes.tex`, `tab_e16_B.tex`, `tab_e16_D.tex`, `tab_e17.tex`
+- `scripts/analyze_e17.py`, `results/e17/e17_scorecard.json`
 - `docs/preregistration.md` (Amendment 22), `EXPERIMENT_LOG.md` (Day 25 build), this file
 - `experiments/e16_outcomes.py`, `experiments/e17_paraphrase.py`, `experiments/e18_updates.py`
 - `scripts/outcomes_stored.py`, `scripts/analyze_outcomes.py`, `scripts/run_day.py` (day 25)
