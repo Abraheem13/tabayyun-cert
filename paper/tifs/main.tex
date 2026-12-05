@@ -53,11 +53,12 @@
 
 \title{Corroborate Before You Remember: Witness-Optimal Certified Test-Time Memory Under Byzantine Poisoning}
 
-\author{Abraheem~Rashid%
-\thanks{A. Rashid is with the Department of Computer Science, Brunel University London, London, U.K. (e-mail: 2546393@brunel.ac.uk).}}
+\author{Abraheem~Rashid and Muhammad~Kumail%
+\thanks{A. Rashid is with the Department of Computer Science, Brunel University London, London, U.K. (e-mail: 2546393@brunel.ac.uk).}%
+\thanks{M. Kumail is with the Department of Computer Science, Purdue University Northwest, Hammond, IN, USA (e-mail: kumail@pnw.edu).}}
 
 \markboth{IEEE Transactions on Information Forensics and Security}%
-{Rashid: Corroborate Before You Remember}
+{Rashid and Kumail: Corroborate Before You Remember}
 
 \maketitle
 
@@ -95,6 +96,8 @@ This work asks \emph{how many independent sources must agree before a memory may
 
 %======================================================================
 \section{System Model and Threat Model}\label{sec:model}
+This section fixes the memory, the sources that write to it, the adversary, and the quantities by which a defense is judged.
+
 \subsection{Memory Model}
 A linear memory $\bm{M}\in\mathbb{R}^{d_v\times d_k}$ answers a query $\bm{q}$ with the read $\bm{y}=\bm{M}\bm{q}$. A write of the pair $(\bm{k}_t,\bm{v}_t)$ follows the Titans update~\cite{behrouz2024titans}
 \begin{equation}\label{eq:titans}
@@ -439,6 +442,8 @@ Fig.~\ref{fig:protocol} summarizes the protocol. A pre-registration and 21 amend
 
 %======================================================================
 \section{Results}\label{sec:results}
+The five questions are answered in order. Each subsection states its finding first and then the evidence; the tables hold the full numbers.
+
 \subsection{RQ1: The Certificates Held Wherever Their Assumptions Did}
 No certificate was violated inside the threat model. The confirmatory result files of the main protocol contain 1,142,700 rows, one per run of a defense on a trial. Of these, 247,130 carried a certificate under A1, A4, and a momentum-free tier, and none violated its drift or action certificate. The 179 violations that did occur all lie outside these conditions, where they were predicted: 80 with momentum in the promoted tier and 99 with more adversaries than the assumed $f$ (Section~\ref{sec:limits}). The three experiments added during review (Sections~\ref{sec:outcomes} and~\ref{sec:limits}) recorded no violation either.
 
@@ -499,6 +504,8 @@ $n$ & $f$ & Titans & TMA & TrM. & Med. & GeoM. & RRAG & \TabC & \TabW & $f{+}1$ 
 \end{figure}
 
 \subsection{RQ3: Language Models}
+Tiers B and D place the memory in language models: three MemLM sizes trained from scratch, and two frozen pretrained models read at the output. Static attacks come first, then adaptive attacks, then what the memory serves on every query.
+
 \subsubsection{Recall and static attacks}
 The agreement gate recovered most of the recall that the cone gate gives up on local facts, without admitting the attacker. Table~\ref{tab:static} reports clean recall, the worst installed rate over static attacks and cells, and the certified-and-correct fraction for Tiers B and D (100 trials per cell). \TabW\ recalled 0.83 (Tier B) and 0.82 (Tier D) of the local facts, with worst installed rates of 0.020 and 0.005. Its mean paired advantage in locality recall was 0.324--0.342 over \TabC\ and 0.320--0.737 over RobustRAG on every model, and every 95\% bootstrap interval (800 trial--cell pairs) lay above zero.
 
@@ -586,6 +593,8 @@ Defense & Correct & Wrong & Withheld & Correct & Wrong & Withheld & Correct & Wr
 \end{table*}
 
 \subsection{RQ4: Beyond the Controlled Tiers}\label{sec:real}
+Four further settings test whether the findings depend on the controlled setup: real web sources (Tier R), a memory at a middle layer of the network (Tier M), federated clients, and a slicing controller for a radio access network.
+
 \subsubsection{Real sources}
 With 36 real web sources, \TabW\ matched the accuracy of plurality voting to within 0.017 while keeping the attacker out. It answered 0.773--0.789 of the facts correctly and certified every one of those answers; the uncertified vote was correct on 0.79 (Table~\ref{tab:real}). The registered threshold of 0.80 for the certified-and-correct fraction, set on a three-day smoke run, was therefore missed; plurality voting over all sources falls short of it as well.
 
@@ -620,6 +629,8 @@ Both tiers used the cone gate, and in both the outcome followed the dense--local
 In the slicing controller (10,400 runs), the worst hijack rate was 0.05 for \TabC, 1.00 for Titans, and 0.90 for the trimmed mean, and 0.888 of clean decisions were certified by (\ref{eq:regret}) to have a regret of at most 0.10 of the utility range. Nondomination failed in 3 of 8 cells, all dense: there the trimmed mean, median (also on the anchored basis), RobustRAG, and SMSR were equally secure, with clean and worst-case regrets lower by at most 0.028 and 0.055 for utility ranges of 1.71--2.17.
 
 \subsection{RQ5: Where the Approach Stops Working}\label{sec:limits}
+Four experiments push on the limits: the number of facts in one memory, violated assumptions, sources that word a fact differently, and many successive updates. The first three find a limit; the fourth does not.
+
 \subsubsection{Load}\label{sec:scale}
 One memory certifies only a limited number of facts, and sharding removes the limit at linear cost. Fig.~\ref{fig:scale} reports a \mbox{GPT-2}~XL memory that holds $F$ facts, with $d_k=1024$ instead of the 256 of Tier D. Without sharding, the certified-and-correct fraction fell from 0.96--1.00 at $F=16$ to 0.04--0.05 at $F=256$ and to 0 at $F=1024$, and uncertified answers became attackable (worst installed rate 0.15--0.45 at $F=256$). Certify-or-abstain serving never served the attacker's token, but beyond $F=64$ it answered almost nothing.
 
@@ -704,7 +715,7 @@ A test-time memory that accepts writes from several sources can be protected wit
 Code, data, all result files, the pre-registration and amendments, and the script regenerating every table and figure are available at \url{https://github.com/Abraheem13/tabayyun-cert}.
 
 \section*{Acknowledgment}
-Generative AI tools were used to help draft and edit the text of this article and to write parts of the experiment code. The author ran every experiment, checked the reported numbers against the stored result files, and is responsible for the content.
+Generative AI tools were used to help draft and edit the text of this article and to write parts of the experiment code. The authors ran every experiment, checked the reported numbers against the stored result files, and are responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
